@@ -47,6 +47,7 @@ research-technology-advanced-guns = Advanced Weaponry
 research-technology-optics = Scoped Weaponry
 research-technology-sidearms = Sidearms
 research-technology-launchers = Launchers
+research-technology-early-guided-launchers = Early Missiles
 research-technology-guided-launchers = Guided Missiles
 research-technology-improved-launchers = Improved Missiles
 research-technology-mech-utilities = Mech Utilities

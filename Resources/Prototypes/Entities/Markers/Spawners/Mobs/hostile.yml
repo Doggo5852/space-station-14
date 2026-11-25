@@ -280,9 +280,11 @@
   - type: ConditionalSpawner
     prototypes:
     - MobSalvagerM16
+  - type: TimedDespawn
+    lifetime: 10
 
 - type: entity
-  parent: MarkerBase
+  parent: RaiderSpawnMobM16
   id: RaiderSpawnMobSMGHeavy
   name: Raider spawner smg heavy
   components:
@@ -296,7 +298,49 @@
     - MobSalvagerSMGHeavy
 
 - type: entity
-  parent: MarkerBase
+  parent: RaiderSpawnMobM16
+  id: RaiderSpawnMobSMG
+  name: Raider spawner smg
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSalvagerSMG
+
+- type: entity
+  parent: RaiderSpawnMobM16
+  id: RaiderSpawnMobRPG
+  name: Raider spawner rpg
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSalvagerRPG7
+
+- type: entity
+  parent: RaiderSpawnMobM16
+  id: RaiderSpawnMobJavelin
+  name: Raider spawner javelin
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSalvagerFGM148Javelin
+
+- type: entity
+  parent: RaiderSpawnMobM16
   id: RaiderSpawnMobAKHeavy
   name: Raider spawner ak heavy
   components:

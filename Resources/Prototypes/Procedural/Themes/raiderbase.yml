@@ -10,6 +10,14 @@
     - Raider
 
 - type: dungeonRoom
+  id: Main22x15araidereasy
+  size: 29,21
+  atlas: /Maps/Dungeon/raiderbaseeasy.yml
+  offset: -3,31
+  tags:
+    - RaiderEasy
+
+- type: dungeonRoom
   id: Main22x15aColony
   size: 29,21
   atlas: /Maps/Dungeon/colonybase.yml

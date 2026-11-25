@@ -457,7 +457,7 @@
   materials:
     Steel: 2000
     Plasteel: 300
-    Plasma: 350
+    Plasma: 120
 
 - type: latheRecipe
   parent: BaseAmmoRecipe
@@ -473,9 +473,9 @@
   id: M72A3LAW
   result: M72A3LAW
   materials:
-    Steel: 3000
-    Plasteel: 300
-    Plasma: 380
+    Steel: 4000
+    Plasteel: 150
+    Plasma: 120
 
 - type: latheRecipe
   parent: BaseWeaponRecipe
@@ -551,6 +551,17 @@
   result: M72A3LAW
   materials:
     Credit: 425
+
+- type: latheRecipe
+  parent: BaseWeaponRecipe
+  id: BinocularVehicle
+  result: BinocularVehicle
+  categories:
+  - Clothing
+  materials:
+    Steel: 900
+    Plasteel: 200
+    Glass: 1000
 
 - type: latheRecipe
   parent: BaseWeaponRecipeSidearm
@@ -632,6 +643,15 @@
     Steel: 2500
     Plasteel: 600
     Plasma: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: CartridgeMissileBGM71A
+  result: CartridgeMissileBGM71A
+  materials:
+    Steel: 2000
+    Plasteel: 250
+    Plasma: 200
 
 - type: latheRecipe
   parent: BaseAmmoRecipe

@@ -10,7 +10,7 @@
       tags:
         - CartridgeRifle
     proto: CartridgeRifle
-    capacity: 100
+    capacity: 180
   - type: Item
     size: Small
   - type: ContainerContainer

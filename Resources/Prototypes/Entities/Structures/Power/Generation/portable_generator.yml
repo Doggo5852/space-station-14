@@ -294,15 +294,15 @@
       fuelMaterial: Coal
       multiplier: 0.01
     - type: MaterialStorage
-      storageLimit: 6000
+      storageLimit: 9000
       materialWhiteList: [Coal]
     - type: FuelGenerator
       targetPower: 5000
       minTargetPower: 4000
       optimalPower: 12000
-      maxTargetPower: 12000
+      maxTargetPower: 30000
       # 7.5 minutes at full tank.
-      optimalBurnRate: 0.11111111
+      optimalBurnRate: 0.05
       # Shallow curve that allows you to just barely eek out 12 minutes at lowest.
       fuelEfficiencyConstant: 0.3
     - type: PortableGenerator

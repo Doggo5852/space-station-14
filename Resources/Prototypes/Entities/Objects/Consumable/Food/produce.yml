@@ -206,6 +206,8 @@
   - type: Produce
     seedId: towercap
   - type: Log
+  - type: TimedDespawn
+    lifetime: 600 #clean up
 
 - type: entity
   name: steel-cap log

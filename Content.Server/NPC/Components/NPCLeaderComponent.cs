@@ -35,6 +35,10 @@ public sealed partial class NPCAttackMarkerComponent : Component
 {
 }
 [RegisterComponent]
+public sealed partial class NPCATGMAttackMarkerComponent : Component
+{
+}
+[RegisterComponent]
 public sealed partial class NPCDefendMarkerComponent : Component
 {
 }

@@ -131,7 +131,7 @@ public sealed class ChasingWalkSystem : VirtualController
         if (_potentialChaseTargets.Count <= 0)
             return;
 
-        
+
         //find the target closest to the missiles forward direction
         EntityUid? bestTarget = null;
         var bestAngle = float.MaxValue;
@@ -144,7 +144,7 @@ public sealed class ChasingWalkSystem : VirtualController
             var targetPos = _transform.GetWorldPosition(candidate.Owner);
             var direction = targetPos - missilePos;
 
-            
+
             if (direction.LengthSquared() < 0.000001f)
                 continue;
 
@@ -155,7 +155,7 @@ public sealed class ChasingWalkSystem : VirtualController
             var dot = Vector2.Dot(forward, direction);
             dot = Math.Clamp(dot, -1f, 1f);
 
-            
+
             var angle = MathF.Acos(dot);
 
             if (angle < bestAngle)
@@ -200,7 +200,7 @@ public sealed class ChasingWalkSystem : VirtualController
 
         //Lead pursuit guidance
         //TODO: should be as a different component or atleast an option
-        
+
         Vector2 targetVelocity = Vector2.Zero;
 
         if (TryComp<PhysicsComponent>(component.ChasingEntity.Value, out var targetPhysics))
@@ -225,7 +225,7 @@ public sealed class ChasingWalkSystem : VirtualController
         var interceptPoint = pos2 + targetVelocity * timeToIntercept;
         var interceptDir = interceptPoint - _transform.GetWorldPosition(uid);
         var currentAngle = _transform.GetWorldRotation(uid);
-        
+
 
         // First we find out which way do we turn (left is -, right is +)
 
@@ -233,15 +233,31 @@ public sealed class ChasingWalkSystem : VirtualController
         var forward = (currentAngle + Angle.FromDegrees(90)).ToVec();
         var cross = forward.X * toTarget.Y - forward.Y * toTarget.X;
 
-        if (cross < 0)
+        if (cross < 0 && !component.Jammed)
         {
             // turn left
             currentAngle += component.TurnRate * component.ImpulseInterval;
         }
-        else if (cross > 0)
+        else if (cross > 0 && !component.Jammed)
         {
             // turn right
             currentAngle -= component.TurnRate * component.ImpulseInterval;
+        }
+
+        // Missile jamming (IRCM)
+        if (TryComp<IRCMComponent>(component.ChasingEntity, out var ircmComp))
+        {
+            if (component.Irccm && component.IrccmPower < ircmComp.IrcmPower && ircmComp.Enabled && distance < ircmComp.IrcmRange)
+            {
+                // Missile jammed
+                component.Jammed = true;
+                currentAngle -= component.TurnRate * component.ImpulseInterval / (component.IrccmPower + 1); //better the IRCCM, the more the missile can fight against successful jam
+            }
+            if (!component.Irccm && ircmComp.Enabled && distance < ircmComp.IrcmRange * 1.5) //additional penalty for not having IRCCM at all
+            {
+                component.Jammed = true;
+                currentAngle -= component.TurnRate * component.ImpulseInterval;
+            }
         }
 
         _transform.SetWorldRotation(uid, currentAngle);
@@ -265,13 +281,13 @@ public sealed class ChasingWalkSystem : VirtualController
                 return;
 
             var launchercoords = Transform((EntityUid)launcher).Coordinates;
-            if (component.PreviousFeedbackDistance > distance + component.FeedbackDistanceStep)
+            if (component.PreviousFeedbackDistance > distance + component.FeedbackDistanceStep && !component.MissileFeedbackLastCheck)
             {
                 component.PreviousFeedbackDistance = distance;
                 _popup.PopupCoordinates(distance.ToString("F1"), launchercoords, PopupType.Small);
             }
-            
-            if (distance < 2 && !component.MissileFeedbackLastCheck)
+
+            if (distance < component.Speed && !component.MissileFeedbackLastCheck)
             {
                 _popup.PopupCoordinates(distance.ToString("F1"), launchercoords, PopupType.SmallCaution);
                 component.MissileFeedbackLastCheck = true;

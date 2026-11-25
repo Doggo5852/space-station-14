@@ -902,6 +902,8 @@
     minSpeed: 16
     maxSpeed: 16
     riseTime: 1.25
+    irccm: true
+    irccmPower: 2
     turnRate: 0.8
     canLoft: true
     diveDistance: 10
@@ -949,6 +951,63 @@
     energy: 60
     offset: 0,0.4
 
+- type: entity
+  id: BulletBGM71ABase
+  name: BGM-71A
+  parent: BulletRocketBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ChasingWalk
+    minSpeed: 13
+    maxSpeed: 13
+    riseTime: 1.25
+    irccm: false
+    turnRate: 0.6
+    canLoft: false
+    diveDistance: 10
+    smokeTrail: true
+    impulseInterval: 0.1
+    chasingComponent:
+    - type: MechRaiders
+    rotateWithImpulse: true
+    maxChaseRadius: 90
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 380
+  - type: WarpPoint
+    follow: true
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+      - state: bgm71
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 2
+    intensitySlope: 2.5
+    totalIntensity: 100
+    maxTileBreak: 1
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.1,0.1,0.1"
+        hard: true
+        mask:
+        - Impassable
+        - BulletImpassable
+        - Opaque
+        layer:
+        - BulletImpassable
+  - type: GuidedMissile
+  - type: TimedDespawn
+    lifetime: 45
+  - type: PointLight
+    radius: 1.2
+    color: red
+    energy: 60
+    offset: 0,0.4
 
 - type: entity
   parent: BulletBGM71FBase
@@ -957,9 +1016,11 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: ChasingWalk
-    minSpeed: 11
-    maxSpeed: 11
-    riseTime: 0.3
+    minSpeed: 10
+    maxSpeed: 10
+    riseTime: 0.18
+    irccm: true
+    irccmPower: 1.5
     turnRate: 1.0
     canLoft: true
     diveDistance: 2.7
@@ -994,6 +1055,8 @@
     minSpeed: 7.5
     maxSpeed: 7.5
     riseTime: 0.3
+    irccm: true
+    irccmPower: 2
     turnRate: 0.8
     missileFeedback: true
     canLoft: true
@@ -1004,6 +1067,8 @@
     - type: MechRaiders
     rotateWithImpulse: true
     maxChaseRadius: 125
+  - type: PointLight
+    enabled: false
   - type: Explosive
     explosionType: Default
     maxIntensity: 5
@@ -1028,8 +1093,10 @@
   - type: ChasingWalk
     chasingComponent:
     - type: MechColony
-    minSpeed: 25
-    maxSpeed: 25
+    minSpeed: 21
+    maxSpeed: 21
+    irccm: true
+    irccmPower: 1.1
     canLoft: false
     turnRate: 1
     maxChaseRadius: 70
@@ -1049,8 +1116,10 @@
   - type: ChasingWalk
     chasingComponent:
     - type: MechColony
-    minSpeed: 21
-    maxSpeed: 21
+    minSpeed: 18
+    irccm: true
+    irccmPower: 1.8
+    maxSpeed: 18
     canLoft: false
     turnRate: 0.9
     maxChaseRadius: 70
@@ -1065,6 +1134,14 @@
   id: BulletBGM71F
   name: BGM-71F
   parent: BulletBGM71FBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: AircraftBLUFOR
+
+- type: entity
+  id: BulletBGM71A
+  name: BGM-71A
+  parent: BulletBGM71ABase
   categories: [ HideSpawnMenu ]
   components:
   - type: AircraftBLUFOR
@@ -1117,6 +1194,16 @@
   - type: AircraftOPFOR
 
 - type: entity
+  id: BulletBGM71ARaider
+  parent: BulletBGM71ABase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ChasingWalk
+    chasingComponent:
+    - type: MechColony
+  - type: AircraftOPFOR
+
+- type: entity
   id: BulletBGM71D
   parent: BulletBGM71FBase
   name: BGM-71D
@@ -1125,8 +1212,8 @@
   - type: ChasingWalk
     canLoft: false
     turnRate: 1.3
-    minSpeed: 13
-    maxSpeed: 13
+    minSpeed: 14.5
+    maxSpeed: 14.5
   - type: WarpPoint
     follow: true
   - type: AircraftBLUFOR
@@ -1158,7 +1245,7 @@
   components:
   - type: ChasingWalk
     canLoft: true
-    turnRate: 0.6
+    turnRate: 0.8
     minSpeed: 45
     maxSpeed: 45
     maxChaseRadius: 700
@@ -1168,6 +1255,16 @@
     attackAir: true
     chasingComponent:
     - type: AircraftOPFOR
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 150
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 0.2
+    intensitySlope: 2.5
+    totalIntensity: 5
+    maxTileBreak: 1
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
     layers:
@@ -1188,7 +1285,7 @@
       projectile:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.5,-0.5,0.5,0.5"
+          bounds: "-0.8,-0.8,0.8,0.8"
         hard: true
         mask:
         - Impassable
@@ -1205,7 +1302,7 @@
   components:
   - type: ChasingWalk
     riseTime: 0.2
-    turnRate: 1
+    turnRate: 1.35
     attackAir: true
     chasingComponent:
     - type: AircraftOPFOR
@@ -1217,8 +1314,8 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: ChasingWalk
-    riseTime: 0.1
-    turnRate: 1.3
+    riseTime: 0.05
+    turnRate: 2
     missileFeedback: true
     attackAir: true
     chasingComponent:

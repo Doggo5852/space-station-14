@@ -41,6 +41,17 @@
 
 
 - type: entity
+  id: WaypointATGMAttack
+  parent: MarkerBase
+  name: ATGM Waypoint
+  suffix: Permanent
+  components:
+  - type: Sprite
+    state: blue
+  - type: NPCATGMAttackMarker
+
+
+- type: entity
   id: WaypointDefend
   parent: MarkerBase
   name: Defend Waypoint

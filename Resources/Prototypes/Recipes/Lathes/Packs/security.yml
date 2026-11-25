@@ -33,6 +33,8 @@
   - ClothingAliceStandardChestrig
   - ClothingAliceMachinegunnerChestrig
   - PKMMag
+  - M3BradleyRecipe
+  - BinocularVehicle
 
 # Practice ammo/mags and practice weapons
 - type: latheRecipePack
@@ -176,6 +178,7 @@
   - MoeWeaponLMGL6
   - CartridgeMissileBGM71F
   - CartridgeMissileBGM71D
+  - CartridgeMissileBGM71A
   - WeaponLauncherBGMLauncherColony
   - CartridgeRocket
   - WeaponLauncherRocket

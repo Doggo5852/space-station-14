@@ -292,6 +292,35 @@
     - ResearchDisk10000
 
 - type: startingGear
+  id: SalvagerFGM148Javelin
+  equipment:
+    head: ClothingHeadHelmetBasic
+    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
+    eyes: ClothingEyesGlassesCheapSunglasses
+    outerClothing: moe armor vest bulletproof (20 slow)
+    neck: ClothingNeckScarfStripedBrown
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesColorBlack
+    back: ClothingBackpack
+    ears: ClothingHeadsetCargo
+    belt: ClothingBeltMilitaryWebbing
+    id: SalvagePDA
+  inhand:
+    - javelinbatterylauncher
+  storage:
+    back:
+    - ChemistryBottleEpinephrine
+    - ChemistryBottleEpinephrine
+    - Brutepack
+    - Brutepack
+    - ChemistryBottlePeridaxon
+    - PillCanisterBicaridine
+    - PillCanisterBicaridine
+    - ChemistryBottleMannitol
+    - ResearchDisk10000
+    - ResearchDisk10000
+
+- type: startingGear
   id: SalvagerM16Heavy
   equipment:
     head: ClothingHeadHelmetBasic

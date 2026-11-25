@@ -257,8 +257,7 @@
   - type: BallisticAmmoProvider
     whitelist:
       tags:
-        - CartridgeBGM71F
-        - CartridgeBGM71D
+        - CartridgeBGM71A
     proto: null
   - type: ClothingSpeedModifier
     sprintModifier: 0.92
@@ -387,7 +386,7 @@
   suffix: Raider
   components:
   - type: BallisticAmmoProvider
-    proto: CartridgeMissileBGM71FRaider
+    proto: CartridgeMissileBGM71ARaider
 
 - type: entity
   name: multiple rocket launcher

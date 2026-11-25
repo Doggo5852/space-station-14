@@ -107,6 +107,13 @@
         whitelist:
           tags:
             - CartridgeAntiMaterielFMJ
+  - type: Repairable
+    fuelCost: 25
+    doAfterDelay: 10
+  - type: IRCM
+    enabled: true
+    ircmRange: 10
+    ircmPower: 1.2
   - type: Gun
     fireRate: 5
     projectileSpeed: 55
@@ -195,6 +202,8 @@
     - Burst
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/gun_sentry.ogg
+  - type: IRCM
+    enabled: false
   - type: Destructible
     thresholds:
     - trigger:

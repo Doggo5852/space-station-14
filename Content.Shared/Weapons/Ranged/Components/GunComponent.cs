@@ -178,6 +178,9 @@ public sealed partial class GunComponent : Component
     [DataField, AutoNetworkedField]
     public bool DurabilityEnabled = true;
 
+    [DataField, AutoNetworkedField]
+    public bool LauncherAimAtGround = false;
+
     /// <summary>
     /// Whether the burst fire mode has been activated.
     /// </summary>

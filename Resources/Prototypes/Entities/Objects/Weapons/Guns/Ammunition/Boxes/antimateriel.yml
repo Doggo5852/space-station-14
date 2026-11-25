@@ -6,14 +6,14 @@
   components:
   - type: BallisticAmmoProvider
     mayTransfer: true
-    fillDelay: 0.1
+    fillDelay: 0.05
     whitelist:
       tags:
         - CartridgeAntiMateriel
     proto: CartridgeAntiMateriel
     capacity: 50
   - type: Item
-    size: Small
+    size: Huge
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -64,6 +64,10 @@
   - type: BallisticAmmoProvider
     proto: Cartridge25mmAPDS
     capacity: 150
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,3,3
   - type: Sprite
     layers:
     - state: base
@@ -79,6 +83,10 @@
   - type: BallisticAmmoProvider
     proto: Cartridge25mmHEI
     capacity: 150
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,3,3
   - type: Sprite
     layers:
     - state: base
@@ -94,6 +102,10 @@
   - type: BallisticAmmoProvider
     proto: Cartridge30mmAPDS
     capacity: 150
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,3,3
   - type: Sprite
     layers:
     - state: base
@@ -109,6 +121,10 @@
   - type: BallisticAmmoProvider
     proto: Cartridge30mmHEI
     capacity: 150
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,3,3
   - type: Sprite
     layers:
     - state: base

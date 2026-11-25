@@ -186,6 +186,36 @@
     state: bgm71red
 
 - type: entity
+  id: CartridgeMissileBGM71A
+  name: BGM-71A
+  parent: CartridgeMissileBGM71F
+  description: American missile designed to destroy tanks from afar. This one lacks the IRCCM probe making it susceptible to IRCM.
+  components:
+  - type: Tag
+    tags:
+      - CartridgeBGM71A
+  - type: CartridgeAmmo
+    proto: BulletBGM71A
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
+    state: bgm71red
+
+- type: entity
+  id: CartridgeMissileBGM71ARaider
+  name: BGM-71A
+  parent: CartridgeMissileBGM71F
+  description: American missile designed to destroy tanks from afar. This one lacks the IRCCM probe making it susceptible to IRCM.
+  components:
+  - type: Tag
+    tags:
+      - CartridgeBGM71A
+  - type: CartridgeAmmo
+    proto: BulletBGM71ARaider
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
+    state: bgm71red
+
+- type: entity
   id: CartridgeMissileFGM148
   name: FGM-148
   parent: CartridgeMissileBGM71F

@@ -11,13 +11,13 @@
 - type: ore
   id: OreSpaceQuartz
   oreEntity: SpaceQuartz1
-  minOreYield: 1
+  minOreYield: 3
   maxOreYield: 5
 
 - type: ore
   id: OreCoal
   oreEntity: Coal1
-  minOreYield: 1
+  minOreYield: 3
   maxOreYield: 5
 
 # Medium yields
@@ -37,20 +37,20 @@
   id: OreSalt
   oreEntity: Salt1
   minOreYield: 1
-  maxOreYield: 3
+  maxOreYield: 1
 
 # Low yields
 - type: ore
   id: OrePlasma
   oreEntity: PlasmaOre1
-  minOreYield: 1
-  maxOreYield: 2
+  minOreYield: 3
+  maxOreYield: 5
 
 - type: ore
   id: OreUranium
   oreEntity: UraniumOre1
-  minOreYield: 1
-  maxOreYield: 2
+  minOreYield: 2
+  maxOreYield: 3
 
 - type: ore
   id: OreBananium

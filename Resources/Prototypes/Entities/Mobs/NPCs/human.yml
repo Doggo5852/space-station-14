@@ -274,6 +274,40 @@
 - type: entity
   name: salvager
   parent: MobSalvager
+  id: MobSalvagerFGM148Javelin
+  suffix: Javelin
+  components:
+    - type: Loadout
+      prototypes:
+        - SalvagerFGM148Javelin
+    - type: HTN
+      rootTask:
+        task: AdvancedHumanoidHostileATGMCompound
+      blackboard:
+        VisionRadius: !type:Single
+          125
+        AggroVisionRadius: !type:Single
+          125
+        MinimumIdleTime: !type:Single
+          15
+        MaximumIdleTime: !type:Single
+          30
+        FollowRange: !type:Single
+          4
+        HealTime: !type:Single
+          7
+        NavClimb: !type:Bool
+          true
+        NavInteract: !type:Bool
+          true
+        RangedRange: !type:Single
+          90
+        ForcedAttackRange: !type:Single
+          90
+
+- type: entity
+  name: salvager
+  parent: MobSalvager
   id: MobSalvagerM16
   suffix: M16
   components:

@@ -251,6 +251,22 @@
   - SmokeScreenCartridge
 
 - type: technology
+  id: LauncherGuidedEarly
+  name: research-technology-early-guided-launchers
+  icon:
+    sprite: Objects/Weapons/Guns/Launchers/rocket.rsi
+    state: base
+  discipline: Arsenal
+  tier: 1
+  cost: 5000
+  recipeUnlocks:
+  - CartridgeMissileBGM71A
+  - WeaponLauncherBGMLauncherColony
+  - WeaponMechBGMRack
+  technologyPrerequisites:
+  - LauncherUnguided
+
+- type: technology
   id: LauncherUnguided
   name: research-technology-launchers
   icon:
@@ -302,11 +318,9 @@
     state: base
   discipline: Arsenal
   tier: 1
-  cost: 5000
+  cost: 10000
   recipeUnlocks:
   - CartridgeMissileBGM71D
-  - WeaponLauncherBGMLauncherColony
-  - WeaponMechBGMRack
   - WeaponLauncherFIM92LauncherColony
   - CartridgeMissileFIM92C
   technologyPrerequisites:
@@ -320,7 +334,7 @@
     state: base
   discipline: Arsenal
   tier: 2
-  cost: 8000
+  cost: 10000
   recipeUnlocks:
   - CartridgeMissileBGM71F
   - WeaponLauncherFGM148JavelinColony
@@ -336,7 +350,7 @@
     state: base
   discipline: Arsenal
   tier: 3
-  cost: 15000
+  cost: 10000
   recipeUnlocks:
   - CartridgeMissileSpikeSR
   - WeaponLauncherSpikeLauncherColony

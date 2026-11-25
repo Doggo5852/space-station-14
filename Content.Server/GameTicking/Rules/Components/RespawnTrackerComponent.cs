@@ -32,5 +32,5 @@ public sealed partial class RespawnTrackerComponent : Component
     /// Whether or not to delete the original body when respawning
     /// </summary>
     [DataField]
-    public bool DeleteBody = true;
+    public bool DeleteBody = false;
 }

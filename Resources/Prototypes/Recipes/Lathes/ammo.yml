@@ -221,6 +221,8 @@
   parent: BaseAmmoBoxRecipe
   id: moe armor vest (15 slow)
   result: moe armor vest (15 slow)
+  categories:
+  - Clothing
   materials:
     Steel: 5500
     Cloth: 600
@@ -238,6 +240,8 @@
   parent: BaseAmmoBoxRecipe
   id: moe armor vest bulletproof (20 slow)
   result: moe armor vest bulletproof (20 slow)
+  categories:
+  - Clothing
   materials:
     Steel: 8500
     Plasteel: 700
@@ -247,6 +251,8 @@
   parent: BaseAmmoBoxRecipe
   id: moe armor webvest (20 slow)
   result: moe armor webvest (20 slow)
+  categories:
+  - Clothing
   materials:
     Steel: 9000
     Plasteel: 2000
@@ -256,6 +262,8 @@
   parent: BaseAmmoBoxRecipe
   id: ClothingUniformJumpsuitBDU
   result: ClothingUniformJumpsuitBDU
+  categories:
+  - Clothing
   materials:
     Cloth: 2000
 
@@ -264,6 +272,8 @@
   parent: BaseAmmoBoxRecipe
   id: ClothingHeadHelmetPASGT
   result: ClothingHeadHelmetPASGT
+  categories:
+  - Clothing
   materials:
     Steel: 1000
     Plasteel: 500
@@ -275,6 +285,8 @@
   parent: BaseAmmoBoxRecipe
   id: ClothingAliceStandardChestrig
   result: ClothingAliceStandardChestrig
+  categories:
+  - Clothing
   materials:
     Steel: 500
     Cloth: 1200
@@ -283,6 +295,8 @@
   parent: BaseAmmoBoxRecipe
   id: ClothingAliceMachinegunnerChestrig
   result: ClothingAliceMachinegunnerChestrig
+  categories:
+  - Clothing
   materials:
     Steel: 750
     Cloth: 1800

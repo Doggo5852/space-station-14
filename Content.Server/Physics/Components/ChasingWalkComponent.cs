@@ -114,10 +114,19 @@ public sealed partial class ChasingWalkComponent : Component
     public bool MissileFeedbackLastCheck = false;
 
     [DataField]
+    public bool Irccm = false;
+
+    [DataField]
+    public bool Jammed = false;
+
+    [DataField]
+    public float IrccmPower = 1f;
+
+    [DataField]
     public float FeedbackDistanceStep = 5f;
 
     [DataField]
-    public float PreviousFeedbackDistance = 676767f;
+    public float PreviousFeedbackDistance = 10000f;
     /// <summary>
     /// Delay after which the missile goes up. Changes InAir to true
     /// </summary>

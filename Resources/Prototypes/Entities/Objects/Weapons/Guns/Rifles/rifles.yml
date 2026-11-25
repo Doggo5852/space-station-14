@@ -541,7 +541,30 @@
     walkModifier: 0.75
   - type: HeldSpeedModifier
   - type: Battery
-    maxCharge: 5000
+    maxCharge: 8000
+
+- type: entity
+  id: javelinbatterylauncher
+  parent: rpg7battery
+  name: FGM-148 Javelin
+  suffix: Raider Battery
+  components:
+  - type: Gun
+    fireRate: 0.07
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Launchers/javelin.rsi
+    scale: 1.0, 1.0
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+      - state: mag-0
+        map: ["enum.GunVisualLayers.Mag"]
+  - type: ProjectileBatteryAmmoProvider
+    proto: BulletFGM148Raider
+    fireCost: 4000
+  - type: ClothingSpeedModifier
+    sprintModifier: 0.78
+    walkModifier: 0.78
 
 - type: entity
   id: kubuM16

@@ -295,10 +295,21 @@
     - !type:ComponentQuery
       components:
         - type: NPCHealMarker
-  #considerations:
-  #  - !type:TargetDistanceCon
-  #    curve: !type:PresetCurve
-  #      preset: TargetDistance
+  considerations:
+    - !type:TargetDistanceCon
+      curve: !type:PresetCurve
+        preset: TargetDistance
+
+- type: utilityQuery
+  id: NearbyATGMPositionMarker
+  query:
+    - !type:ComponentQuery
+      components:
+        - type: NPCATGMAttackMarker
+  considerations:
+    - !type:TargetDistanceCon
+      curve: !type:PresetCurve
+        preset: TargetDistance
 
 - type: utilityQuery
   id: NearbyHealMarkerColony
@@ -306,6 +317,10 @@
     - !type:ComponentQuery
       components:
         - type: NPCHealMarkerColony
+  considerations:
+    - !type:TargetDistanceCon
+      curve: !type:PresetCurve
+        preset: TargetDistance
 
 - type: utilityQuery
   id: NearbyDefendMarkerColony
@@ -313,6 +328,10 @@
     - !type:ComponentQuery
       components:
         - type: NPCDefendMarkerColony
+  considerations:
+    - !type:TargetDistanceCon
+      curve: !type:PresetCurve
+        preset: TargetDistance
 
 - type: utilityQuery
   id: NearbyAttackMarker
@@ -320,10 +339,10 @@
     - !type:ComponentQuery
       components:
         - type: NPCAttackMarker
-  #considerations:
-  #  - !type:TargetDistanceCon
-  #    curve: !type:PresetCurve
-  #      preset: TargetDistance
+  considerations:
+    - !type:TargetDistanceCon
+      curve: !type:PresetCurve
+        preset: TargetDistance
 
 - type: utilityQuery
   id: NearbyGunTargets
@@ -332,11 +351,6 @@
   considerations:
     - !type:TargetIsDeadCon
       curve: !type:InverseBoolCurve
-    #- !type:TargetIsCritCon
-    #  curve: !type:BoolCurve
-    #- !type:TargetIsStunnedCon
-    #  curve: !type:InverseBoolCurve
-    # mf, i don't give a single shit that you are on the ground. DIE
     - !type:TurretTargetingCon
       curve: !type:BoolCurve
     - !type:TargetDistanceCon
@@ -345,6 +359,23 @@
     - !type:TargetHealthCon
       curve: !type:PresetCurve
         preset: TargetHealth
+    - !type:TargetAccessibleCon
+      curve: !type:BoolCurve
+    - !type:TargetInLOSOrCurrentCon
+      curve: !type:BoolCurve
+
+- type: utilityQuery
+  id: NearbyColonyVehicles
+  query:
+    - !type:ComponentQuery
+      components:
+        - type: MechColony
+  considerations:
+    - !type:TurretTargetingCon
+      curve: !type:BoolCurve
+    - !type:TargetDistanceCon
+      curve: !type:PresetCurve
+        preset: TargetDistance
     - !type:TargetAccessibleCon
       curve: !type:BoolCurve
     - !type:TargetInLOSOrCurrentCon

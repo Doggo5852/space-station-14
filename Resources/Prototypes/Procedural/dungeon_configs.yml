@@ -401,6 +401,16 @@
     - BiggerRoom
 
 - type: dungeonConfig
+  id: RaiderBaseEasy
+  layers:
+  - !type:PrefabDunGen
+    roomWhitelist:
+      tags:
+      - RaiderEasy
+    presets:
+    - BiggerRoom
+
+- type: dungeonConfig
   id: ColonyBase
   layers:
   - !type:PrefabDunGen

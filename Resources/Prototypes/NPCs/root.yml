@@ -412,6 +412,28 @@
           removeKeyOnFinish: false
 
 - type: htnCompound
+  id: ToATGMAttackMarkerCompound
+  branches:
+    - tasks:
+      - !type:HTNPrimitiveTask
+        operator: !type:UtilityOperator
+          proto: NearbyATGMPositionMarker
+      - !type:HTNPrimitiveTask
+        preconditions:
+          - !type:CoordinatesNotInRangePrecondition
+            targetKey: TargetCoordinates
+            rangeKey: FollowRange
+          - !type:NotHurtPrecondition
+            maxDamage: 20
+          - !type:GunAmmoPrecondition
+            minPercent: 0.8
+        operator: !type:MoveToOperator
+          pathfindInPlanning: true
+          targetKey: TargetCoordinates
+          rangeKey: FollowRange
+          removeKeyOnFinish: false
+
+- type: htnCompound
   id: ForcedToAttackMarkerCompound #prevent AI wandering this far away
   branches:
     - tasks:
@@ -624,6 +646,33 @@
     - tasks:
         - !type:HTNCompoundTask
           task: ToAttackMarkerCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: HealSelf
+
+#ATGM
+
+- type: htnCompound
+  id: AdvancedHumanoidHostileATGMCompound
+  branches:
+    - tasks:
+        - !type:HTNCompoundTask #follow a leader if able
+          task: LeaderFollowCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ToHealMarkerCompound #retreat when hurt
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ToHealMarkerCriticalLowAmmoCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ATGMRaiderCombatCompound #shoot bad car
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ToHealMarkerLowAmmoCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ToATGMAttackMarkerCompound
     - tasks:
         - !type:HTNCompoundTask
           task: HealSelf

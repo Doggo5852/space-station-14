@@ -14,3 +14,16 @@
   - type: Storage
     grid:
     - 0,0,19,9
+  - type: Dumpable
+    multiplier: 0.15
+
+- type: entity
+  name: admeme bag of holding
+  id: OreBagOfHoldingAdmin
+  parent: OreBagOfHolding
+  components:
+  - type: MagnetPickup
+    range: 125
+  - type: Storage
+    grid:
+    - 0,0,50,50
