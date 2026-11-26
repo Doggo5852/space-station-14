@@ -1056,7 +1056,7 @@
     maxSpeed: 7.5
     riseTime: 0.3
     irccm: true
-    irccmPower: 2
+    irccmPower: 2.2
     turnRate: 0.8
     missileFeedback: true
     canLoft: true
@@ -1512,7 +1512,7 @@
     fixtures:
       projectile:
         shape: !type:PhysShapeCircle
-          radius: 0.34
+          radius: 0.15
         hard: false
         mask:
         - Impassable

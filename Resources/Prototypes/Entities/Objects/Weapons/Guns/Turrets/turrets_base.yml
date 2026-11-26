@@ -112,7 +112,7 @@
     doAfterDelay: 10
   - type: IRCM
     enabled: true
-    ircmRange: 10
+    ircmRange: 6
     ircmPower: 1.2
   - type: Gun
     fireRate: 5

@@ -47,8 +47,8 @@
     deleteOnCollide: true
     damage:
       types:
-        Piercing: 2
-        Slash: 2
+        Piercing: 4
+        Slash: 8
   - type: TimedDespawn
     lifetime: 0.45
 
@@ -62,8 +62,8 @@
     deleteOnCollide: true
     damage:
       types:
-        Piercing: 3
-        Slash: 4
+        Piercing: 5
+        Slash: 9
         Blunt: 1
 
 

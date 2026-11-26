@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Server.Physics.Components;
+using Content.Shared.Physics;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Physics.Systems;
@@ -250,12 +251,22 @@ public sealed class ChasingWalkSystem : VirtualController
             if (component.Irccm && component.IrccmPower < ircmComp.IrcmPower && ircmComp.Enabled && distance < ircmComp.IrcmRange)
             {
                 // Missile jammed
-                component.Jammed = true;
+                if (!component.Jammed)
+                {
+                    component.Jammed = true;
+                    var missileCoords = Transform(uid).Coordinates;
+                    _popup.PopupCoordinates("The missile drifts off course", missileCoords, PopupType.MediumCaution);
+                }
                 currentAngle -= component.TurnRate * component.ImpulseInterval / (component.IrccmPower + 1); //better the IRCCM, the more the missile can fight against successful jam
             }
             if (!component.Irccm && ircmComp.Enabled && distance < ircmComp.IrcmRange * 1.5) //additional penalty for not having IRCCM at all
             {
-                component.Jammed = true;
+                if (!component.Jammed)
+                {
+                    component.Jammed = true;
+                    var missileCoords = Transform(uid).Coordinates;
+                    _popup.PopupCoordinates("The missile drifts off course", missileCoords, PopupType.MediumCaution);
+                }
                 currentAngle -= component.TurnRate * component.ImpulseInterval;
             }
         }

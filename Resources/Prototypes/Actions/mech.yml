@@ -59,6 +59,24 @@
     event: !type:MechSwapToFourEquipmentEvent
 
 - type: entity
+  parent: ActionMechCycleEquipment
+  id: ActionMechSwapToFiveEquipment
+  name: Slot 5
+  description: Switch to this weapon Slot
+  components:
+  - type: InstantAction
+    event: !type:MechSwapToFiveEquipmentEvent
+
+- type: entity
+  parent: ActionMechCycleEquipment
+  id: ActionMechToggleIRCM
+  name: Toggle IRCM
+  description: Enable onboard IRCM
+  components:
+  - type: InstantAction
+    event: !type:MechIRCMToggleEvent
+
+- type: entity
   parent: BaseMechAction
   id: ActionMechOpenUI
   name: Control Panel

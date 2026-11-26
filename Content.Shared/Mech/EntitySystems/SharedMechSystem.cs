@@ -22,6 +22,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
+using Content.Shared.Physics;
 using System.Numerics;
 
 namespace Content.Shared.Mech.EntitySystems;
@@ -52,6 +53,8 @@ public abstract partial class SharedMechSystem : EntitySystem
         SubscribeLocalEvent<MechComponent, MechSwapToTwoEquipmentEvent>(OnSwapToSlotTwo);
         SubscribeLocalEvent<MechComponent, MechSwapToThreeEquipmentEvent>(OnSwapToSlotThree);
         SubscribeLocalEvent<MechComponent, MechSwapToFourEquipmentEvent>(OnSwapToSlotFour);
+        SubscribeLocalEvent<MechComponent, MechSwapToFiveEquipmentEvent>(OnSwapToSlotFive);
+        SubscribeLocalEvent<MechComponent, MechIRCMToggleEvent>(OnIRCMToggle);
         SubscribeLocalEvent<MechComponent, MechEjectPilotEvent>(OnEjectPilotEvent);
         SubscribeLocalEvent<MechComponent, UserActivateInWorldEvent>(RelayInteractionEvent);
         SubscribeLocalEvent<MechComponent, ComponentStartup>(OnStartup);
@@ -107,6 +110,39 @@ public abstract partial class SharedMechSystem : EntitySystem
 
         args.Handled = true;
         SelectEquipmentSlot(uid, 3, component);
+    }
+
+    private void OnSwapToSlotFive(EntityUid uid, MechComponent component, MechSwapToFiveEquipmentEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        args.Handled = true;
+        SelectEquipmentSlot(uid, 4, component);
+    }
+
+    private void OnIRCMToggle(EntityUid uid, MechComponent component, MechIRCMToggleEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        args.Handled = true;
+        if (TryComp<IRCMComponent>(uid, out var ircmComp))
+        {
+            var changed = false;
+            if (ircmComp.Enabled && !changed)
+            {
+                changed = true;
+                ircmComp.Enabled = false;
+                _popup.PopupEntity("IRCM disabled", uid);
+            }
+            if (!ircmComp.Enabled && !changed)
+            {
+                changed = true;
+                ircmComp.Enabled = true;
+                _popup.PopupEntity("IRCM enabled", uid);
+            }
+        }
     }
 
     private void OnEjectPilotEvent(EntityUid uid, MechComponent component, MechEjectPilotEvent args)
@@ -188,6 +224,8 @@ public abstract partial class SharedMechSystem : EntitySystem
         _actions.AddAction(pilot, ref component.MechSwapToTwoEquipmentEntity, component.MechSwapToTwoAction, mech);
         _actions.AddAction(pilot, ref component.MechSwapToThreeEquipmentEntity, component.MechSwapToThreeAction, mech);
         _actions.AddAction(pilot, ref component.MechSwapToFourEquipmentEntity, component.MechSwapToFourAction, mech);
+        _actions.AddAction(pilot, ref component.MechSwapToFiveEquipmentEntity, component.MechSwapToFiveAction, mech);
+        _actions.AddAction(pilot, ref component.MechIRCMToggleEntity, component.MechIRCMToggleAction, mech);
     }
 
     private void RemoveUser(EntityUid mech, EntityUid pilot)

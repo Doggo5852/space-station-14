@@ -69,6 +69,14 @@ public sealed partial class MechSwapToFourEquipmentEvent : InstantActionEvent
 {
 }
 
+public sealed partial class MechSwapToFiveEquipmentEvent : InstantActionEvent
+{
+}
+
+public sealed partial class MechIRCMToggleEvent : InstantActionEvent
+{
+}
+
 public sealed partial class MechOpenUiEvent : InstantActionEvent
 {
 }

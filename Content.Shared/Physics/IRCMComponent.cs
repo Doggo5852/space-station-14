@@ -1,4 +1,4 @@
-namespace Content.Server.Physics.Components;
+namespace Content.Shared.Physics;
 
 [RegisterComponent]
 public sealed partial class IRCMComponent : Component
