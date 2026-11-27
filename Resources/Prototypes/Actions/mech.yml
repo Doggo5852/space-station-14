@@ -27,6 +27,11 @@
   name: Slot 1
   description: Switch to this weapon Slot
   components:
+  - type: Action
+    useDelay: 0.0
+    icon:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_cycle_one
   - type: InstantAction
     event: !type:MechSwapToOneEquipmentEvent
 
@@ -36,6 +41,11 @@
   name: Slot 2
   description: Switch to this weapon Slot
   components:
+  - type: Action
+    useDelay: 0.0
+    icon:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_cycle_two
   - type: InstantAction
     event: !type:MechSwapToTwoEquipmentEvent
 
@@ -45,6 +55,11 @@
   name: Slot 3
   description: Switch to this weapon Slot
   components:
+  - type: Action
+    useDelay: 0.0
+    icon:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_cycle_three
   - type: InstantAction
     event: !type:MechSwapToThreeEquipmentEvent
 
@@ -55,6 +70,11 @@
   name: Slot 4
   description: Switch to this weapon Slot
   components:
+  - type: Action
+    useDelay: 0.0
+    icon:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_cycle_four
   - type: InstantAction
     event: !type:MechSwapToFourEquipmentEvent
 
@@ -64,6 +84,11 @@
   name: Slot 5
   description: Switch to this weapon Slot
   components:
+  - type: Action
+    useDelay: 0.0
+    icon:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_cycle_five
   - type: InstantAction
     event: !type:MechSwapToFiveEquipmentEvent
 
@@ -73,6 +98,14 @@
   name: Toggle IRCM
   description: Enable onboard IRCM
   components:
+  - type: Action
+    useDelay: 0.0
+    icon:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_ircm_off
+    iconOn:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_ircm_on
   - type: InstantAction
     event: !type:MechIRCMToggleEvent
 

@@ -358,6 +358,10 @@
   - type: EyeCursorOffset
     maxOffset: 30
     pvsIncrease: 2.2
+  - type: IRCM
+    enabled: true
+    ircmRange: 8
+    ircmPower: 1.2
   - type: Mech
     baseState: bradley
     openState: bradley
@@ -367,7 +371,7 @@
     maxIntegrity: 800
     zoom: 4, 4
     maxEquipmentAmount: 3
-    entryDelay: 5
+    entryDelay: 3
     equipmentWhitelist:
       tags:
       - M3

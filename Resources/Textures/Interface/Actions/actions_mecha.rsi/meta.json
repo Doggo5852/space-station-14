@@ -86,6 +86,27 @@
       "name": "mech_ivanov"
     },
     {
+      "name": "mech_ircm_off"
+    },
+    {
+      "name": "mech_ircm_on"
+    },
+    {
+      "name": "mech_cycle_one"
+    },
+    {
+      "name": "mech_cycle_two"
+    },
+    {
+      "name": "mech_cycle_three"
+    },
+    {
+      "name": "mech_cycle_four"
+    },
+    {
+      "name": "mech_cycle_five"
+    },
+    {
       "name": "mech_ivanov_cooldown",
       "delays": [
         [

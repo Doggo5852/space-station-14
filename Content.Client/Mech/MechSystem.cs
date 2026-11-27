@@ -1,8 +1,12 @@
 ﻿using Content.Shared.Mech;
 using Content.Shared.Mech.Components;
 using Content.Shared.Mech.EntitySystems;
+using Content.Client.Movement.Systems;
+using System.Numerics;
 using Robust.Client.GameObjects;
 using DrawDepth = Content.Shared.DrawDepth.DrawDepth;
+using Content.Shared.Mobs;
+using Content.Client.Movement.Components;
 
 namespace Content.Client.Mech;
 
@@ -11,6 +15,7 @@ public sealed class MechSystem : SharedMechSystem
 {
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private readonly EyeCursorOffsetSystem _eyeOffset = default!;
 
     /// <inheritdoc/>
     public override void Initialize()

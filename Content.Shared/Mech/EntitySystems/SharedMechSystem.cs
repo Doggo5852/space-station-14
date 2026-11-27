@@ -134,13 +134,21 @@ public abstract partial class SharedMechSystem : EntitySystem
             {
                 changed = true;
                 ircmComp.Enabled = false;
+                _actions.SetToggled(component.MechIRCMToggleEntity, ircmComp.Enabled);
+                if (_net.IsServer)
+                {
                 _popup.PopupEntity("IRCM disabled", uid);
+                }
             }
             if (!ircmComp.Enabled && !changed)
             {
                 changed = true;
                 ircmComp.Enabled = true;
+                _actions.SetToggled(component.MechIRCMToggleEntity, ircmComp.Enabled);
+                if (_net.IsServer)
+                {
                 _popup.PopupEntity("IRCM enabled", uid);
+                }
             }
         }
     }
