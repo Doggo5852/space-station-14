@@ -30,25 +30,51 @@
   - type: NPCHealMarker
 
 - type: entity
-  id: WaypointAttack
+  id: WaypointRepair
   parent: MarkerBase
-  name: Attack Waypoint
+  name: Repair Waypoint
   suffix: Permanent
   components:
   - type: Sprite
     state: blue
+  - type: NPCVehicleRaiderRepairWaypoint
+
+- type: entity
+  id: WaypointAPCAttack
+  parent: MarkerBase
+  name: APC Attack Waypoint
+  suffix: 8 minutes
+  components:
+  - type: Sprite
+    state: blue
+  - type: NPCAPCRaiderWaypoint
+  - type: TimedDespawn
+    lifetime: 480
+
+- type: entity
+  id: WaypointAttack
+  parent: MarkerBase
+  name: Attack Waypoint
+  suffix: 8 minutes
+  components:
+  - type: Sprite
+    state: blue
   - type: NPCAttackMarker
+  - type: TimedDespawn
+    lifetime: 480
 
 
 - type: entity
   id: WaypointATGMAttack
   parent: MarkerBase
   name: ATGM Waypoint
-  suffix: Permanent
+  suffix: 5 minutes
   components:
   - type: Sprite
     state: blue
   - type: NPCATGMAttackMarker
+  - type: TimedDespawn
+    lifetime: 300
 
 
 - type: entity

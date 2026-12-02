@@ -66,6 +66,115 @@
   - type: Perishable
 
 - type: entity
+  parent: BaseSimpleMob
+  suffix: Raider AI
+  name: BTR-70
+  id: BTR70AI
+  components:
+    - type: NpcFactionMember
+      factions:
+        - Syndicate
+    - type: CombatMode
+    - type: MechRaiders
+    - type: Sprite
+      drawdepth: Mobs
+      noRot: false
+      scale: 1.7, 1.8
+      sprite: Objects/Specific/Mech/vehicles.rsi
+      layers:
+      - map: [ "enum.MechVisualLayers.Base" ]
+        state: btr70
+    - type: HTN
+      rootTask:
+        task: AdvancedBTRHostileCompound
+      blackboard:
+        VisionRadius: !type:Single
+          125
+        AggroVisionRadius: !type:Single
+          125
+        MinimumIdleTime: !type:Single
+          15
+        MaximumIdleTime: !type:Single
+          30
+        FollowRange: !type:Single
+          15
+        HealTime: !type:Single
+          7
+        RangedRange: !type:Single
+          80
+        ForcedAttackRange: !type:Single
+          90
+    - type: FootstepModifier
+      footstepSoundCollection:
+        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+    - type: CanMoveInAir
+    - type: Damageable
+      damageContainer: Inorganic
+      damageModifierSet: MetallicBTR
+    - type: MobState
+    - type: MobThresholds
+      thresholds:
+        0: Alive
+        15000: Critical
+        150000: Dead
+    - type: MovementAlwaysTouching
+    - type: MovementSpeedModifier
+      baseWalkSpeed: 2
+      baseSprintSpeed: 8
+      baseAcceleration: 0.45
+      baseFriction: 1
+      frictionNoInput: 1
+    - type: Repairable
+      fuelCost: 15
+      doAfterDelay: 20
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeCircle
+            radius: 1
+          density: 2000
+          mask:
+          - MobMask
+          layer:
+          - MobLayer
+    - type: Destructible
+      thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 430
+        behaviors:
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalBreak
+        - !type:ChangeConstructionNodeBehavior
+          node: start
+        - !type:DoActsBehavior
+          acts: ["Destruction"]
+    - type: RechargeBasicEntityAmmo
+      rechargeCooldown: 1.25
+      showExamineText: false
+      rechargeSound:
+        path: /Audio/Magic/forcewall.ogg
+        params:
+          volume: -500
+    - type: BasicEntityAmmoProvider
+      proto: BulletLightRifleMosin
+      capacity: 200
+      count: 200
+    - type: Gun
+      fireRate: 9
+      minAngle: 2
+      durability: 12000
+      maxAngle: 13
+      useKey: false
+      angleIncrease: 0.17
+      angleDecay: 1
+      selectedMode: FullAuto
+      availableModes:
+        - FullAuto
+
+- type: entity
   parent:
   - MobRespirator
   - MobAtmosStandard

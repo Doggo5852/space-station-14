@@ -24,6 +24,7 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 using Content.Shared.Physics;
 using System.Numerics;
+using Content.Shared.Weapons.Ranged.Systems;
 
 namespace Content.Shared.Mech.EntitySystems;
 
@@ -55,6 +56,7 @@ public abstract partial class SharedMechSystem : EntitySystem
         SubscribeLocalEvent<MechComponent, MechSwapToFourEquipmentEvent>(OnSwapToSlotFour);
         SubscribeLocalEvent<MechComponent, MechSwapToFiveEquipmentEvent>(OnSwapToSlotFive);
         SubscribeLocalEvent<MechComponent, MechIRCMToggleEvent>(OnIRCMToggle);
+        SubscribeLocalEvent<MechComponent, MechMissileLoftToggleEvent>(OnMissileModeToggle);
         SubscribeLocalEvent<MechComponent, MechEjectPilotEvent>(OnEjectPilotEvent);
         SubscribeLocalEvent<MechComponent, UserActivateInWorldEvent>(RelayInteractionEvent);
         SubscribeLocalEvent<MechComponent, ComponentStartup>(OnStartup);
@@ -151,6 +153,35 @@ public abstract partial class SharedMechSystem : EntitySystem
                 }
             }
         }
+        if (ircmComp == null)
+        {
+            _actions.SetToggled(component.MechIRCMToggleEntity, false);
+            if (_net.IsServer)
+                {
+                _popup.PopupEntity("IRCM not present", uid);
+                }
+        }
+    }
+
+    private void OnMissileModeToggle(EntityUid uid, MechComponent component, MechMissileLoftToggleEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        args.Handled = true;
+        var changed = false;
+        if (component.MissileLoft && !changed)
+        {
+            changed = true;
+            component.MissileLoft = false;
+            _actions.SetToggled(component.MechLoftToggleEntity, component.MissileLoft);
+        }
+        if (!component.MissileLoft && !changed)
+        {
+            changed = true;
+            component.MissileLoft = true;
+            _actions.SetToggled(component.MechLoftToggleEntity, component.MissileLoft);
+        }
     }
 
     private void OnEjectPilotEvent(EntityUid uid, MechComponent component, MechEjectPilotEvent args)
@@ -234,6 +265,7 @@ public abstract partial class SharedMechSystem : EntitySystem
         _actions.AddAction(pilot, ref component.MechSwapToFourEquipmentEntity, component.MechSwapToFourAction, mech);
         _actions.AddAction(pilot, ref component.MechSwapToFiveEquipmentEntity, component.MechSwapToFiveAction, mech);
         _actions.AddAction(pilot, ref component.MechIRCMToggleEntity, component.MechIRCMToggleAction, mech);
+        _actions.AddAction(pilot, ref component.MechLoftToggleEntity, component.MechLoftToggleAction, mech);
     }
 
     private void RemoveUser(EntityUid mech, EntityUid pilot)

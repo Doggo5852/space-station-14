@@ -92,6 +92,12 @@
       "name": "mech_ircm_on"
     },
     {
+      "name": "mech_missile_loft_enabled"
+    },
+    {
+      "name": "mech_missile_loft_disabled"
+    },
+    {
       "name": "mech_cycle_one"
     },
     {

@@ -12,6 +12,7 @@ using Robust.Server.Player;
 using Content.Shared.Popups;
 using Robust.Shared.Physics.Events;
 using Content.Shared.Projectiles;
+using Content.Shared.Mech.Components;
 
 
 namespace Content.Server.Physics.Controllers;
@@ -80,8 +81,22 @@ public sealed class ChasingWalkSystem : VirtualController
                 var delay = TimeSpan.FromSeconds(_random.NextFloat(chasing.ChangeVectorMinInterval, chasing.ChangeVectorMaxInterval));
                 chasing.NextChangeVectorTime += delay;
             }
+
+            // Check for command loft
+            if (TryComp<ProjectileComponent>(chasing.Owner, out var projectileComp))
+            {
+                var shooter = projectileComp.Shooter;
+                if (TryComp<MechComponent>(shooter, out var mechComp))
+                {
+                    if (!mechComp.MissileLoft)
+                    {
+                        chasing.CommandedLoft = false;
+                    }
+                }
+
+            }
             // Lofting 
-            if (chasing.LoftTime + TimeSpan.FromSeconds(chasing.RiseTime) <= _gameTiming.CurTime && !chasing.InAir && chasing.CanLoft)
+            if (chasing.LoftTime + TimeSpan.FromSeconds(chasing.RiseTime) <= _gameTiming.CurTime && !chasing.InAir && chasing.CanLoft && chasing.CommandedLoft)
             {
                 var coords = Transform(uid).Coordinates;
                 _popup.PopupCoordinates("The missile pitches up", coords, PopupType.MediumCaution);

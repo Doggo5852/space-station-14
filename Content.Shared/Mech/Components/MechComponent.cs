@@ -73,6 +73,12 @@ public sealed partial class MechComponent : Component
     [ViewVariables]
     public readonly string PilotSlotId = "mech-pilot-slot";
 
+    [ViewVariables]
+    public readonly string PassengerOneSlotId = "passenger-one-slot";
+
+    [ViewVariables]
+    public readonly string PassengerTwoSlotId = "passenger-two-slot";
+
     /// <summary>
     /// The current selected equipment of the mech.
     /// If null, the mech is using just its fists.
@@ -85,6 +91,9 @@ public sealed partial class MechComponent : Component
     /// </summary>
     [DataField("maxEquipmentAmount"), ViewVariables(VVAccess.ReadWrite)]
     public int MaxEquipmentAmount = 3;
+
+    [DataField]
+    public int PassengerSeats = 2;
 
     /// <summary>
     /// A whitelist for inserting equipment items.
@@ -139,6 +148,9 @@ public sealed partial class MechComponent : Component
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public bool Airtight;
 
+    [DataField]
+    public bool MissileLoft = false;
+
     /// <summary>
     /// The equipment that the mech initially has when it spawns.
     /// Good for things like nukie mechs that start with guns.
@@ -162,6 +174,8 @@ public sealed partial class MechComponent : Component
     [DataField]
     public EntProtoId MechIRCMToggleAction = "ActionMechToggleIRCM";
     [DataField]
+    public EntProtoId MechLoftToggleAction = "ActionMechToggleMissileMode";
+    [DataField]
     public EntProtoId MechUiAction = "ActionMechOpenUI";
     [DataField]
     public EntProtoId MechEjectAction = "ActionMechEject";
@@ -182,6 +196,7 @@ public sealed partial class MechComponent : Component
     [DataField] public EntityUid? MechSwapToFourEquipmentEntity;
     [DataField] public EntityUid? MechSwapToFiveEquipmentEntity;
     [DataField] public EntityUid? MechIRCMToggleEntity;
+    [DataField] public EntityUid? MechLoftToggleEntity;
     [DataField] public EntityUid? MechCycleActionEntity;
     [DataField] public EntityUid? MechUiActionEntity;
     [DataField] public EntityUid? MechEjectActionEntity;

@@ -106,6 +106,9 @@ public sealed partial class ChasingWalkComponent : Component
     [DataField]
     public bool CanLoft;
 
+    [DataField]
+    public bool CommandedLoft = true; //default to CanLoft unless commanded otherwise
+
 
     [DataField]
     public bool MissileFeedback = false;

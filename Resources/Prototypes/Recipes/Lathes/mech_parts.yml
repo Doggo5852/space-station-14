@@ -56,6 +56,16 @@
   result: BradleyIFVUS
 
 - type: latheRecipe
+  id: M113APCColony
+  categories:
+  - Vehicle
+  completetime: 15
+  materials:
+    Steel: 100000
+    Plasteel: 5000
+  result: M113APCColony
+
+- type: latheRecipe
   id: M1AbramsRecipeCash
   categories:
   - Vehicle

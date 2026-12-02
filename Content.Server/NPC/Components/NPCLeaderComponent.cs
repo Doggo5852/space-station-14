@@ -57,3 +57,23 @@ public sealed partial class NPCSiloItemComponent : Component
 public sealed partial class NPCOreItemComponent : Component
 {
 }
+
+[RegisterComponent]
+public sealed partial class NPCVehicleRaiderRepairWaypointComponent : Component
+{
+}
+
+[RegisterComponent]
+public sealed partial class NPCAPCRaiderWaypointComponent : Component
+{
+}
+
+[RegisterComponent]
+public sealed partial class NPCIFVRaiderWaypointComponent : Component
+{
+}
+
+[RegisterComponent]
+public sealed partial class NPCTankRaiderWaypointComponent : Component
+{
+}

@@ -265,6 +265,69 @@
         operator: !type:SwapToFullHandOperator
 
 - type: htnCompound
+  id: ToRepairMarkerBTRCompound
+  branches:
+    - tasks:
+      - !type:HTNPrimitiveTask
+        operator: !type:UtilityOperator
+          proto: NearbyRepairRaiderMarker
+      
+      - !type:HTNPrimitiveTask
+        preconditions:
+          - !type:CoordinatesNotInRangePrecondition
+            targetKey: TargetCoordinates
+            rangeKey: FollowRange
+          - !type:HurtPrecondition
+            minDamage: 350
+        operator: !type:MoveToOperator
+          pathfindInPlanning: true
+          targetKey: TargetCoordinates
+          rangeKey: FollowCloseRange
+          removeKeyOnFinish: false
+
+- type: htnCompound
+  id: ToRepairMarkerCriticalLowAmmoCompound
+  branches:
+    - tasks:
+      - !type:HTNPrimitiveTask
+        operator: !type:UtilityOperator
+          proto: NearbyRepairRaiderMarker
+      
+      - !type:HTNPrimitiveTask
+        preconditions:
+          - !type:CoordinatesNotInRangePrecondition
+            targetKey: TargetCoordinates
+            rangeKey: FollowRange
+          - !type:GunAmmoPrecondition
+            maxPercent: 0.08
+        operator: !type:MoveToOperator
+          pathfindInPlanning: true
+          targetKey: TargetCoordinates
+          rangeKey: FollowCloseRange
+          removeKeyOnFinish: false
+
+- type: htnCompound
+  id: ToRepairMarkerLowAmmoCompound
+  branches:
+    - tasks:
+      - !type:HTNPrimitiveTask
+        operator: !type:UtilityOperator
+          proto: NearbyRepairRaiderMarker
+      
+      - !type:HTNPrimitiveTask
+        preconditions:
+          - !type:CoordinatesNotInRangePrecondition
+            targetKey: TargetCoordinates
+            rangeKey: FollowRange
+          - !type:GunAmmoPrecondition
+            maxPercent: 0.6
+        operator: !type:MoveToOperator
+          pathfindInPlanning: true
+          targetKey: TargetCoordinates
+          rangeKey: FollowCloseRange
+          removeKeyOnFinish: false
+
+- type: htnCompound
   id: ToHealMarkerColonyCompound
   branches:
     - tasks:
@@ -403,6 +466,28 @@
             rangeKey: AttackRange
           - !type:NotHurtPrecondition
             maxDamage: 20
+          - !type:GunAmmoPrecondition
+            minPercent: 0.6
+        operator: !type:MoveToOperator
+          pathfindInPlanning: true
+          targetKey: TargetCoordinates
+          rangeKey: AttackRange
+          removeKeyOnFinish: false
+
+- type: htnCompound
+  id: ToBTRAttackMarkerCompound
+  branches:
+    - tasks:
+      - !type:HTNPrimitiveTask
+        operator: !type:UtilityOperator
+          proto: NearbyAPCAttackRaiderMarker
+      - !type:HTNPrimitiveTask
+        preconditions:
+          - !type:CoordinatesNotInRangePrecondition
+            targetKey: TargetCoordinates
+            rangeKey: AttackRange
+          - !type:NotHurtPrecondition
+            maxDamage: 150
           - !type:GunAmmoPrecondition
             minPercent: 0.6
         operator: !type:MoveToOperator
@@ -649,6 +734,26 @@
     - tasks:
         - !type:HTNCompoundTask
           task: HealSelf
+
+
+- type: htnCompound
+  id: AdvancedBTRHostileCompound #each vehicle might have different health values
+  branches:
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ToRepairMarkerBTRCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ToRepairMarkerCriticalLowAmmoCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: InnateRangedCombatCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ToRepairMarkerLowAmmoCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ToBTRAttackMarkerCompound
 
 #ATGM
 
