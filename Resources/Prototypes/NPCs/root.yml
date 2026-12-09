@@ -217,6 +217,25 @@
           removeKeyOnFinish: false
 
 - type: htnCompound
+  id: ToRescueMarkerCompound
+  branches:
+    - tasks:
+      - !type:HTNPrimitiveTask
+        operator: !type:UtilityOperator
+          proto: NearbyRescueMarker
+      
+      - !type:HTNPrimitiveTask
+        preconditions:
+          - !type:CoordinatesNotInRangePrecondition
+            targetKey: TargetCoordinates
+            rangeKey: FollowRange
+        operator: !type:MoveToOperator
+          pathfindInPlanning: true
+          targetKey: TargetCoordinates
+          rangeKey: FollowRange
+          removeKeyOnFinish: false
+
+- type: htnCompound
   id: ToHealMarkerCriticalLowAmmoCompound
   branches:
     - tasks:
@@ -781,4 +800,13 @@
     - tasks:
         - !type:HTNCompoundTask
           task: HealSelf
+
+# hostage/civilian
+
+- type: htnCompound
+  id: CivilianHumanoidCompound
+  branches:
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ToRescueMarkerCompound
     

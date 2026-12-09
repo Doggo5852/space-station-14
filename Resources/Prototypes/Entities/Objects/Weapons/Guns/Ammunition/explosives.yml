@@ -204,6 +204,7 @@
   id: CartridgeMissileBGM71ARaider
   name: BGM-71A
   parent: CartridgeMissileBGM71F
+  suffix: Raider
   description: American missile designed to destroy tanks from afar. This one lacks the IRCCM probe making it susceptible to IRCM.
   components:
   - type: Tag

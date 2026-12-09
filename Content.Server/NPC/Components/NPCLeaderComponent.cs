@@ -77,3 +77,8 @@ public sealed partial class NPCIFVRaiderWaypointComponent : Component
 public sealed partial class NPCTankRaiderWaypointComponent : Component
 {
 }
+
+[RegisterComponent]
+public sealed partial class RescueFollowWaypointComponent : Component
+{
+}

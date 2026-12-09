@@ -95,6 +95,18 @@ public sealed partial class MechComponent : Component
     [DataField]
     public int PassengerSeats = 2;
 
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public float PrimaryWeaponLimit = 1;
+
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public float SecondaryWeaponLimit = 1;
+
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public float TertiaryWeaponLimit = 2;
+
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public float UtilityWeaponLimit = 1;
+
     /// <summary>
     /// A whitelist for inserting equipment items.
     /// </summary>

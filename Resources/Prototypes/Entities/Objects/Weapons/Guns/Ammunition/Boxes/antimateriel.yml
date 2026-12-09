@@ -64,6 +64,9 @@
   - type: BallisticAmmoProvider
     proto: Cartridge25mmAPDS
     capacity: 150
+    whitelist:
+      tags:
+        - Cartridge25x137mm
   - type: Item
     size: Huge
     shape:
@@ -83,6 +86,53 @@
   - type: BallisticAmmoProvider
     proto: Cartridge25mmHEI
     capacity: 150
+    whitelist:
+      tags:
+        - Cartridge25x137mm
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,3,3
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  parent: BaseMagazineBoxAntiMateriel
+  id: MagazineBoxAntiMateriel20mmAPDSDM63
+  name: ammunition box (20x139mm APDS DM63)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge20mmAPDSDM63
+    capacity: 170
+    whitelist:
+      tags:
+        - Cartridge20x139mm
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,3,3
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  parent: BaseMagazineBoxAntiMateriel
+  id: MagazineBoxAntiMateriel20mmHEIDM51A1
+  name: ammunition box (20x139mm HEI DM51A1)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge20mmHEIDM51A1
+    capacity: 170
+    whitelist:
+      tags:
+        - Cartridge20x139mm
   - type: Item
     size: Huge
     shape:

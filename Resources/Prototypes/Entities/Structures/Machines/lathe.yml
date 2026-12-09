@@ -78,7 +78,7 @@
   components:
   - type: Lathe
     materialUseMultiplier: 0.5
-    timeMultiplier: 1.5
+    timeMultiplier: 0.35
   - type: LatheHeatProducing
   - type: ReagentSpeed
     modifiers:
@@ -114,6 +114,7 @@
         - Ingot
   - type: OreSiloClient
   - type: Lathe
+    timeMultiplier: 0.75
     idleState: icon
     runningState: building
     unlitIdleState: unlit

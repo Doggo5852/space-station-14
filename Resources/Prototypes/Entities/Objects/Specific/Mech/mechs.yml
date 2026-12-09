@@ -366,6 +366,10 @@
     baseState: bradley
     openState: bradley
     brokenState: bradley
+    primaryWeaponLimit: 1
+    secondaryWeaponLimit: 1
+    tertiaryWeaponLimit: 1
+    utilityWeaponLimit: 1
     mechToPilotDamageMultiplier: 0.15 #Rimstation
     airtight: true
     maxIntegrity: 800
@@ -443,6 +447,110 @@
         acts: ["Destruction"]
 
 - type: entity
+  id: WieselTank
+  parent: [ BaseMech, Bradley, BaseRestrictedContraband ]
+  name: Wiesel 2
+  description: Small tankette with a wide selection of weaponry.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: false
+    scale: 1.8, 1.8
+    sprite: Objects/Specific/Mech/vehicles.rsi
+    layers:
+    - map: [ "enum.MechVisualLayers.Base" ]
+      state: wiesel_autocannon
+  - type: FootstepModifier
+    footstepSoundCollection:
+      path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+  - type: EyeCursorOffset
+    maxOffset: 30
+    pvsIncrease: 2.2
+  - type: Mech
+    baseState: wiesel_autocannon
+    openState: wiesel_autocannon
+    brokenState: wiesel_autocannon
+    primaryWeaponLimit: 1
+    secondaryWeaponLimit: 1
+    tertiaryWeaponLimit: 1
+    utilityWeaponLimit: 1
+    mechToPilotDamageMultiplier: 0.8 #Rimstation
+    airtight: true
+    maxIntegrity: 300
+    zoom: 3, 3
+    maxEquipmentAmount: 2
+    entryDelay: 1
+    equipmentWhitelist:
+      tags:
+      - Wiesel
+    pilotWhitelist:
+      components:
+        - HumanoidAppearance
+        - BorgChassis # Goobstation - Let borgs pilot mechs
+  - type: CanMoveInAir
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: MetallicBradley
+  - type: MobState
+  - type: MovementAlwaysTouching
+  - type: Repairable
+    fuelCost: 20
+    doAfterDelay: 12
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 8.5
+    baseAcceleration: 0.4
+    baseFriction: 1
+    frictionNoInput: 1
+  - type: StaticPrice
+    price: 3000
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+    - Gygax
+  - type: ProximityBeeper
+  - type: ProximityDetector
+    range: 75
+    components:
+    - type: GuidedMissile
+  - type: Beeper
+    isMuted: true
+    minBeepInterval: 0.10
+    maxBeepInterval: 0.70
+    beepSound:
+      path: "/Audio/Items/locator_beep.ogg"
+      params:
+        maxDistance: 5
+        volume: -1
+        pitch: 2.2
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.5
+        density: 2000
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: ItemToggle
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: start
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
   id: M113APC
   parent: [ BaseMech, Bradley, BaseRestrictedContraband ]
   name: M113
@@ -466,6 +574,10 @@
     baseState: m113
     openState: m113
     brokenState: m113
+    primaryWeaponLimit: 1
+    secondaryWeaponLimit: 1
+    tertiaryWeaponLimit: 1
+    utilityWeaponLimit: 1
     mechToPilotDamageMultiplier: 0.25 #Rimstation
     airtight: true
     maxIntegrity: 570
@@ -554,6 +666,28 @@
     - NanoTrasen
 
 - type: entity
+  id: WieselColony
+  parent: WieselTank
+  name: Wiesel 2
+  suffix: US
+  components:
+  - type: MechColony
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasen
+
+- type: entity
+  id: WieselRussia
+  parent: WieselTank
+  name: Wiesel 2
+  suffix: Russia
+  components:
+  - type: MechRaiders
+  - type: NpcFactionMember
+    factions:
+    - Syndicate
+
+- type: entity
   id: BradleyIFVRussia
   parent: BradleyIFV
   name: M3A3 Bradley IFV
@@ -602,6 +736,10 @@
     baseState: m1abrams
     openState: m1abrams
     brokenState: m1abrams
+    primaryWeaponLimit: 1
+    secondaryWeaponLimit: 1
+    tertiaryWeaponLimit: 1
+    utilityWeaponLimit: 1
     mechToPilotDamageMultiplier: 0.05 #Rimstation
     airtight: true
     maxIntegrity: 1800
@@ -706,6 +844,10 @@
     baseState: t72
     openState: t72
     brokenState: t72
+    primaryWeaponLimit: 1
+    secondaryWeaponLimit: 1
+    tertiaryWeaponLimit: 1
+    utilityWeaponLimit: 1
     mechToPilotDamageMultiplier: 0.08 #Rimstation
     airtight: true
     maxIntegrity: 2000
@@ -833,6 +975,10 @@
     baseState: bmp2
     openState: bmp2
     brokenState: bmp2
+    primaryWeaponLimit: 1
+    secondaryWeaponLimit: 1
+    tertiaryWeaponLimit: 1
+    utilityWeaponLimit: 1
     mechToPilotDamageMultiplier: 0.20 #Rimstation
     airtight: true
     maxIntegrity: 650
@@ -941,6 +1087,10 @@
     baseState: btr70
     openState: btr70
     brokenState: btr70
+    primaryWeaponLimit: 1
+    secondaryWeaponLimit: 1
+    tertiaryWeaponLimit: 1
+    utilityWeaponLimit: 1
     mechToPilotDamageMultiplier: 0.22
     airtight: true
     maxIntegrity: 430
@@ -1065,6 +1215,10 @@
       map: ["enum.GunVisualLayers.Mag"]
   - type: MechEquipment
     installDuration: 2
+    primarySlotUse: 0
+    secondarySlotUse: 0
+    tertiarySlotUse: 1
+    utilitySlotUse: 0
   - type: MagazineVisuals
     magState: mag
     steps: 1
@@ -1089,8 +1243,6 @@
     - M3
     - M1
     - M113
-    #- BMP2 #temporary
-    #- T72 #temporary
   - type: AmmoCounter
   - type: ItemSlots
     slots:
@@ -1132,6 +1284,10 @@
       map: ["enum.GunVisualLayers.Mag"]
   - type: MechEquipment
     installDuration: 2
+    primarySlotUse: 0
+    secondarySlotUse: 0
+    tertiarySlotUse: 1
+    utilitySlotUse: 0
   - type: MagazineVisuals
     magState: mag
     steps: 1
@@ -1193,6 +1349,10 @@
     state: mecha_uac2
   - type: MechEquipment
     installDuration: 5
+    primarySlotUse: 0
+    secondarySlotUse: 0
+    tertiarySlotUse: 1
+    utilitySlotUse: 0
   - type: Gun
     projectileSpeed: 40
     fireRate: 7.5
@@ -1248,6 +1408,10 @@
     state: mecha_uac2
   - type: MechEquipment
     installDuration: 4
+    primarySlotUse: 1
+    secondarySlotUse: 0
+    tertiarySlotUse: 0
+    utilitySlotUse: 0
   - type: Gun
     projectileSpeed: 60
     fireRate: 0.1
@@ -1284,6 +1448,10 @@
     state: m242
   - type: MechEquipment
     installDuration: 4
+    primarySlotUse: 1
+    secondarySlotUse: 0
+    tertiarySlotUse: 0
+    utilitySlotUse: 0
   - type: Gun
     projectileSpeed: 40
     durability: 5000
@@ -1307,6 +1475,46 @@
       tags:
       - Cartridge25x137mm
 
+- type: entity
+  id: WeaponMechRh202
+  name: Rh202
+  description: "Uses 20x139mm shells. Can be fit on: Wiesel, Marder A1."
+  suffix: Mech Weapon, Gun, Combat, Rifle
+  parent: BaseMechWeaponRange
+  components:
+  - type: Sprite
+    scale: 0.9, 0.9
+    sprite: Objects/Weapons/Guns/HMGs/m242.rsi
+    state: m242
+  - type: MechEquipment
+    installDuration: 4
+    primarySlotUse: 1
+    secondarySlotUse: 0
+    tertiarySlotUse: 0
+    utilitySlotUse: 0
+  - type: Gun
+    projectileSpeed: 55
+    durability: 5000
+    fireRate: 13.3
+    minAngle: 1
+    maxAngle: 1
+    selectedMode: FullAuto
+    availableModes:
+      - FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/m2hb.ogg
+  - type: Appearance
+  - type: Tag
+    tags:
+    - Wiesel
+  - type: AmmoCounter
+  - type: BallisticAmmoProvider
+    capacity: 220
+    proto: null
+    whitelist:
+      tags:
+      - Cartridge20x139mm
+
 
 - type: entity
   id: WeaponMech2A42
@@ -1320,6 +1528,10 @@
     state: mecha_uac2
   - type: MechEquipment
     installDuration: 4
+    primarySlotUse: 1
+    secondarySlotUse: 0
+    tertiarySlotUse: 0
+    utilitySlotUse: 0
   - type: Gun
     projectileSpeed: 65
     fireRate: 0.13
@@ -1361,6 +1573,10 @@
       - FullAuto
   - type: MechEquipment
     installDuration: 4
+    primarySlotUse: 1
+    secondarySlotUse: 0
+    tertiarySlotUse: 0
+    utilitySlotUse: 0
   - type: Sprite
     scale: 1.2, 1.2
     sprite: Objects/Weapons/Guns/HMGs/m242.rsi
@@ -1387,6 +1603,10 @@
     state: smokelauncher
   - type: MechEquipment
     installDuration: 1
+    primarySlotUse: 0
+    secondarySlotUse: 0
+    tertiarySlotUse: 0
+    utilitySlotUse: 1
   - type: Gun
     projectileSpeed: 40
     fireRate: 2
@@ -1403,6 +1623,7 @@
     - M1
     - M3
     - M113
+    - Wiesel
   - type: AmmoCounter
   - type: BallisticAmmoProvider
     capacity: 3
@@ -1444,6 +1665,10 @@
     state: bgmtwinlauncher
   - type: MechEquipment
     installDuration: 2.5
+    primarySlotUse: 0
+    secondarySlotUse: 1
+    tertiarySlotUse: 0
+    utilitySlotUse: 0
   - type: Gun
     projectileSpeed: 20
     fireRate: 0.7
@@ -1468,9 +1693,51 @@
       - CartridgeBGM71D
 
 - type: entity
+  id: WeaponMechFIM92QuadLauncher
+  name: FIM-92 Stinger Quad-tube launcher
+  description: "Guided missile launcher, it allows 4 FIM-92 SAMs to be stored inside at a time. Can be fit on: M3A3, Wiesel"
+  suffix: Mech Weapon, Gun, Combat, Rifle
+  parent: BaseMechWeaponRange
+  components:
+  - type: Sprite
+    scale: 1, 1
+    sprite: Objects/Weapons/Guns/HMGs/m242.rsi
+    state: bgmtwinlauncher
+  - type: MechEquipment
+    installDuration: 2.5
+    primarySlotUse: 0
+    secondarySlotUse: 1
+    tertiarySlotUse: 0
+    utilitySlotUse: 0
+  - type: Gun
+    projectileSpeed: 40
+    fireRate: 0.7
+    minAngle: 1
+    maxAngle: 2
+    selectedMode: SemiAuto
+    availableModes:
+      - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rpgfire.ogg
+  - type: Appearance
+  - type: Tag
+    tags:
+    - M3
+    - Wiesel
+  - type: AmmoCounter
+  - type: BallisticAmmoProvider
+    capacity: 4
+    proto: null
+    whitelist:
+      tags:
+      - CartridgeFIM92C
+      - CartridgeFIM92E
+      - CartridgeFIM92K
+
+- type: entity
   id: WeaponMechBGMLauncher
   name: BGM-71 Tow Launcher
-  description: "Guided missile launcher. Can be fit on: M113"
+  description: "Guided missile launcher. Can be fit on: M113, Wiesel"
   suffix: Mech Weapon, Gun, Combat, Rifle
   parent: BaseMechWeaponRange
   components:
@@ -1480,6 +1747,10 @@
     state: bgmtwinlauncher
   - type: MechEquipment
     installDuration: 1
+    primarySlotUse: 0
+    secondarySlotUse: 1
+    tertiarySlotUse: 0
+    utilitySlotUse: 0
   - type: Gun
     projectileSpeed: 20
     fireRate: 0.7
@@ -1494,6 +1765,7 @@
   - type: Tag
     tags:
     - M113
+    - Wiesel
   - type: AmmoCounter
   - type: BallisticAmmoProvider
     capacity: 1
@@ -1516,6 +1788,10 @@
     state: mecha_uac2
   - type: MechEquipment
     installDuration: 2
+    primarySlotUse: 0
+    secondarySlotUse: 1
+    tertiarySlotUse: 0
+    utilitySlotUse: 0
   - type: Gun
     projectileSpeed: 25
     fireRate: 0.7

@@ -11,7 +11,7 @@
   - type: RespawnDeadRule
     alwaysRespawnDead: true
   - type: RespawnTracker
-    respawnDelay: 90
+    respawnDelay: 45
     deleteBody: false
 
 - type: entity

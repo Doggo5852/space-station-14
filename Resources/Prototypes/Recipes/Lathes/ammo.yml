@@ -194,6 +194,16 @@
 
 - type: latheRecipe
   parent: BaseAmmoBoxRecipe
+  id: MagazineBoxAntiMateriel20mmAPDSDM63
+  result: MagazineBoxAntiMateriel20mmAPDSDM63
+  materials:
+    Steel: 12000
+    Plasteel: 500
+    Gold: 200
+    Plasma: 50
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
   id: MagazineBoxAntiMateriel25mmAPDSCash
   result: MagazineBoxAntiMateriel25mmAPDS
   materials:
@@ -205,6 +215,16 @@
   result: MagazineBoxAntiMateriel25mmHEI
   materials:
     Steel: 17500
+    Plasteel: 1500
+    Gold: 800
+    Plasma: 1000
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: MagazineBoxAntiMateriel20mmHEIDM51A1
+  result: MagazineBoxAntiMateriel20mmHEIDM51A1
+  materials:
+    Steel: 15500
     Plasteel: 1500
     Gold: 800
     Plasma: 1000

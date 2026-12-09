@@ -20,8 +20,9 @@
     state: arsenal
   tierPrerequisites:
     1: 0
-    2: 0.75
-    3: 0.75
+    2: 0.15
+    3: 0.30
+    4: 0.90
     
 
 - type: techDiscipline

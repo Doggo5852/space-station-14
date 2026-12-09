@@ -9,14 +9,14 @@
     damage:
       types:
         Piercing: 25
-        Structural: 5
+        Structural: 3
     penetrationThreshold: 1200
     ignoreResistances: true
     critChance: 90
     critDamageMultiplier: 1.15
     critMinTime: 9.75
   - type: StaminaDamageOnCollide
-    damage: 20
+    damage: 8
 
 
 - type: entity
@@ -30,13 +30,13 @@
     damage:
       types:
         Piercing: 29
-        Structural: 2
+        Structural: 1.2
     penetrationThreshold: 500
     critChance: 90
     critDamageMultiplier: 6.5
     critMinTime: 9.75
   - type: StaminaDamageOnCollide
-    damage: 45
+    damage: 12
 
 - type: entity
   categories: [ HideSpawnMenu ]
@@ -49,10 +49,26 @@
     damage:
       types:
         Piercing: 100
-        Structural: 35
+        Structural: 5
     penetrationThreshold: 1900
   - type: StaminaDamageOnCollide
     damage: 75
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseBullet
+  id: Bullet20mmShellAPDSDM63
+  name: shell (20x139mm APDS)
+  description: oh shit
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 55
+        Structural: 1.4
+    penetrationThreshold: 1600
+  - type: StaminaDamageOnCollide
+    damage: 15
 
 - type: entity
   categories: [ HideSpawnMenu ]
@@ -77,12 +93,12 @@
       types:
         Piercing: 2
         Structural: 2
-    penetrationThreshold: 750
+    penetrationThreshold: 250
   - type: StaminaDamageOnCollide
     damage: 20
   - type: Explosive
     explosionType: Default
-    maxIntensity: 5
+    maxIntensity: 0.5
     intensitySlope: 5
     totalIntensity: 10 # 30 damage per tile
     maxTileBreak: 0
@@ -95,6 +111,48 @@
     triggerKey: trigger
     fillPrototype: PelletShrapnel
     capacity: 40
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseBullet
+  id: Bullet20mmShellHEIDM51A1
+  name: shell (20x139mm HEI)
+  description: oh shit
+  components:
+  - type: ExplodeOnTrigger
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        hard: false
+        mask:
+        - Impassable
+        - BulletImpassable
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 2
+        Structural: 2
+    penetrationThreshold: 50
+  - type: StaminaDamageOnCollide
+    damage: 15
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 0.05
+    intensitySlope: 5
+    totalIntensity: 1 # 30 damage per tile
+    maxTileBreak: 0
+    deleteAfterExplosion: false
+    repeatable: true
+  - type: TriggerOnCollide
+    fixtureID: projectile
+    maxTriggers: 1
+  - type: ProjectileGrenade
+    triggerKey: trigger
+    fillPrototype: PelletShrapnel
+    capacity: 15
 
 - type: entity
   categories: [ HideSpawnMenu ]
@@ -135,12 +193,12 @@
       types:
         Piercing: 3
         Structural: 3
-    penetrationThreshold: 800
+    penetrationThreshold: 200
   - type: StaminaDamageOnCollide
     damage: 30
   - type: Explosive
     explosionType: Default
-    maxIntensity: 5
+    maxIntensity: 1
     intensitySlope: 5
     totalIntensity: 5
     maxTileBreak: 0

@@ -11,6 +11,31 @@
   - type: NpcFactionMember
     factions:
     - NanoTrasen
+  - type: HTN
+    rootTask:
+      task: CivilianHumanoidCompound
+    blackboard:
+      VisionRadius: !type:Single
+        125
+      AggroVisionRadius: !type:Single
+        125
+      MinimumIdleTime: !type:Single
+        15
+      MaximumIdleTime: !type:Single
+        30
+      FollowRange: !type:Single
+        4
+      HealTime: !type:Single
+        7
+      NavClimb: !type:Bool
+        true
+      NavInteract: !type:Bool
+        true
+      RangedRange: !type:Single
+        20
+      ForcedAttackRange: !type:Single
+        90
+    
 
 - type: entity
   name: salvager
@@ -280,6 +305,40 @@
     - type: Loadout
       prototypes:
         - SalvagerFGM148Javelin
+    - type: HTN
+      rootTask:
+        task: AdvancedHumanoidHostileATGMCompound
+      blackboard:
+        VisionRadius: !type:Single
+          125
+        AggroVisionRadius: !type:Single
+          125
+        MinimumIdleTime: !type:Single
+          15
+        MaximumIdleTime: !type:Single
+          30
+        FollowRange: !type:Single
+          4
+        HealTime: !type:Single
+          7
+        NavClimb: !type:Bool
+          true
+        NavInteract: !type:Bool
+          true
+        RangedRange: !type:Single
+          90
+        ForcedAttackRange: !type:Single
+          90
+
+- type: entity
+  name: salvager
+  parent: MobSalvager
+  id: MobSalvagerBGM71A
+  suffix: BGM71A
+  components:
+    - type: Loadout
+      prototypes:
+        - SalvagerBGM71ALauncher
     - type: HTN
       rootTask:
         task: AdvancedHumanoidHostileATGMCompound

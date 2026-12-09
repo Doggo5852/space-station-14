@@ -341,6 +341,20 @@
 
 - type: entity
   parent: RaiderSpawnMobM16
+  id: RaiderSpawnMobBGM71A
+  name: Raider spawner bgm71a
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: full
+  - type: ConditionalSpawner
+    prototypes:
+    - MobSalvagerBGM71A
+
+- type: entity
+  parent: RaiderSpawnMobM16
   id: RaiderSpawnMobAKHeavy
   name: Raider spawner ak heavy
   components:

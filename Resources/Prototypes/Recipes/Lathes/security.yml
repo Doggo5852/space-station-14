@@ -816,8 +816,32 @@
 
 - type: latheRecipe
   parent: BaseWeaponRecipeSidearm
+  id: WeaponMechBGMLauncher
+  result: WeaponMechBGMLauncher
+  materials:
+    Steel: 1000
+    Plasteel: 200
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: WeaponMechFIM92QuadLauncher
+  result: WeaponMechFIM92QuadLauncher
+  materials:
+    Steel: 3500
+    Plasteel: 900
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
   id: WeaponMechM242
   result: WeaponMechM242
   materials:
     Steel: 4500
     Plasteel: 4000
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: WeaponMechRh202
+  result: WeaponMechRh202
+  materials:
+    Steel: 6000
+    Plasteel: 6000

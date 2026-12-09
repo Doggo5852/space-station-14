@@ -33,9 +33,9 @@
   - ClothingAliceStandardChestrig
   - ClothingAliceMachinegunnerChestrig
   - PKMMag
-  - M3BradleyRecipe
-  - M113APCColony
   - BinocularVehicle
+  - MagazineBoxAntiMateriel20mmHEIDM51A1
+  - MagazineBoxAntiMateriel20mmAPDSDM63
 
 # Practice ammo/mags and practice weapons
 - type: latheRecipePack
@@ -210,6 +210,12 @@
   - CartridgeMissileFIM92C
   - CartridgeMissileFIM92E
   - CartridgeMissileFIM92K
+  - WeaponMechFIM92QuadLauncher
+  - WeaponMechRh202
+  - WeaponMechBGMLauncher
+  - M3BradleyRecipe
+  - M113APCColony
+  - WieselTank
 
 
 - type: latheRecipePack

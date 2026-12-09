@@ -118,13 +118,13 @@
     state: icon
   discipline: Arsenal
   tier: 2
-  cost: 18000
+  cost: 10000
   recipeUnlocks:
   - MoeWeaponLMGL6
   - WeaponM16A2Scoped
   - WeaponSniperSVD
   technologyPrerequisites:
-  - AdvancedGuns
+  - ModernisedGuns
 
 #- type: technology
 #  id: WeaponizedLaserManipulation
@@ -166,6 +166,42 @@
   - moe armor vest bulletproof (20 slow)
 
 - type: technology
+  id: M113APC
+  name: research-technology-m113
+  icon:
+    sprite: Objects/Specific/Mech/vehicles.rsi
+    state: m113
+  discipline: Arsenal
+  tier: 1
+  cost: 8000
+  recipeUnlocks:
+  - M113APCColony
+
+- type: technology
+  id: BradleyIFV
+  name: research-technology-bradley
+  icon:
+    sprite: Objects/Specific/Mech/vehicles.rsi
+    state: bradley
+  discipline: Arsenal
+  tier: 2
+  cost: 25000
+  recipeUnlocks:
+  - M3BradleyRecipe
+
+- type: technology
+  id: WieselTank
+  name: research-technology-wiesel
+  icon:
+    sprite: Objects/Specific/Mech/vehicles.rsi
+    state: wiesel_autocannon
+  discipline: Arsenal
+  tier: 1
+  cost: 12000
+  recipeUnlocks:
+  - WieselTank
+
+- type: technology
   id: Type4Vests
   name: research-technology-type-four
   icon:
@@ -173,7 +209,7 @@
     state: icon
   discipline: Arsenal
   tier: 3
-  cost: 30000
+  cost: 22000
   recipeUnlocks:
   - moe armor webvest (20 slow)
 
@@ -263,6 +299,7 @@
   - CartridgeMissileBGM71A
   - WeaponLauncherBGMLauncherColony
   - WeaponMechBGMRack
+  - WeaponMechBGMLauncher
   technologyPrerequisites:
   - LauncherUnguided
 
@@ -305,10 +342,11 @@
     state: mecha_uac2
   discipline: Arsenal
   tier: 3
-  cost: 15000
+  cost: 50000
   recipeUnlocks:
   - WeaponMechM256
   - WeaponMechM242
+  - WeaponMechRh202
 
 - type: technology
   id: LauncherGuided
@@ -323,6 +361,7 @@
   - CartridgeMissileBGM71D
   - WeaponLauncherFIM92LauncherColony
   - CartridgeMissileFIM92C
+  - WeaponMechFIM92QuadLauncher
   technologyPrerequisites:
   - LauncherUnguided
 

@@ -567,6 +567,29 @@
     walkModifier: 0.78
 
 - type: entity
+  id: bgmbatterylauncher
+  parent: rpg7battery
+  name: BGM-71 Launcher
+  suffix: Raider Battery
+  components:
+  - type: Gun
+    fireRate: 0.15
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Launchers/javelin.rsi
+    scale: 1.0, 1.0
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+      - state: mag-0
+        map: ["enum.GunVisualLayers.Mag"]
+  - type: ProjectileBatteryAmmoProvider
+    proto: BulletBGM71ARaider
+    fireCost: 2100
+  - type: ClothingSpeedModifier
+    sprintModifier: 0.78
+    walkModifier: 0.78
+
+- type: entity
   id: kubuM16
   suffix: Battery
   parent: WeaponSubMachineGunC20rROW

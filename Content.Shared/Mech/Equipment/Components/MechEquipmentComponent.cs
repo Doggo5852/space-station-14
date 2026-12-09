@@ -15,6 +15,15 @@ public sealed partial class MechEquipmentComponent : Component
     /// </summary>
     [DataField("installDuration")] public float InstallDuration = 5;
 
+    [DataField]
+    public float PrimarySlotUse = 0;
+    [DataField]
+    public float SecondarySlotUse = 0;
+    [DataField]
+    public float TertiarySlotUse = 0;
+    [DataField]
+    public float UtilitySlotUse = 0;
+
     /// <summary>
     /// The mech that the equipment is inside of.
     /// </summary>

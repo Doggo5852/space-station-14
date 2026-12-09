@@ -66,6 +66,16 @@
   result: M113APCColony
 
 - type: latheRecipe
+  id: WieselTank
+  categories:
+  - Vehicle
+  completetime: 15
+  materials:
+    Steel: 80000
+    Plasteel: 3000
+  result: WieselTank
+
+- type: latheRecipe
   id: M1AbramsRecipeCash
   categories:
   - Vehicle

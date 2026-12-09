@@ -157,9 +157,9 @@ public abstract partial class SharedMechSystem : EntitySystem
         {
             _actions.SetToggled(component.MechIRCMToggleEntity, false);
             if (_net.IsServer)
-                {
+            {
                 _popup.PopupEntity("IRCM not present", uid);
-                }
+            }
         }
     }
 
@@ -380,6 +380,33 @@ public abstract partial class SharedMechSystem : EntitySystem
             return;
 
         if (_whitelistSystem.IsWhitelistFail(component.EquipmentWhitelist, toInsert))
+            return;
+
+        var weapons = new List<EntityUid>(component.EquipmentContainer.ContainedEntities);
+
+        float primarySlotsUsed = 0;
+        float secondarySlotsUsed = 0;
+        float tertiarySlotsUsed = 0;
+        float utilitySlotsUsed = 0;
+
+        foreach (var weapon in weapons)
+        {
+            if (TryComp<MechEquipmentComponent>(weapon, out var equipmentComp))
+            {
+                primarySlotsUsed += equipmentComp.PrimarySlotUse;
+                secondarySlotsUsed += equipmentComp.SecondarySlotUse;
+                tertiarySlotsUsed += equipmentComp.TertiarySlotUse;
+                utilitySlotsUsed += equipmentComp.UtilitySlotUse;
+            }
+        }
+
+        if (equipmentComponent.PrimarySlotUse + primarySlotsUsed > component.PrimaryWeaponLimit)
+            return;
+        if (equipmentComponent.SecondarySlotUse + secondarySlotsUsed > component.SecondaryWeaponLimit)
+            return;
+        if (equipmentComponent.TertiarySlotUse + tertiarySlotsUsed > component.TertiaryWeaponLimit)
+            return;
+        if (equipmentComponent.UtilitySlotUse + utilitySlotsUsed > component.UtilityWeaponLimit)
             return;
 
         equipmentComponent.EquipmentOwner = uid;

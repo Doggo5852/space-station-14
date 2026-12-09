@@ -117,7 +117,7 @@
           services:
             - !type:UtilityService
               id: RangedService
-              proto: NearbyGunTargets
+              proto: NearbyColonyVehicles
               key: Target
           
 
