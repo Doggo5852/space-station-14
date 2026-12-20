@@ -81,6 +81,8 @@
     critsAllowed: true
     angleDecay: 10
     angleIncrease: 2
+    overheatDamageThreshold: 80
+    overheatDecay: 0.45
     projectileSpeed: 29
     minAngle: 20
     maxAngle: 43
@@ -143,6 +145,7 @@
     fireRate: 1.7
     critsAllowed: true
     durability: 500
+    overheatPerShot: 8
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
@@ -236,7 +239,8 @@
     size: Ginormous
   - type: Gun
     projectileSpeed: 35
-    durability: 850
+    durability: 1000
+    overheatPerShot: 1.25
     angleDecay: 11
     angleIncrease: 1.2
     maxAngle: 41
@@ -280,7 +284,6 @@
   suffix: Damaged
   components:
   - type: Gun
-    projectileSpeed: 35
     durability: 320
 
 - type: entity
@@ -299,10 +302,10 @@
   - type: Gun
     burstFireRate: 10
     projectileSpeed: 40
+    overheatPerShot: 1.6
     critsAllowed: true
     shotsPerBurst: 3
     availableModes:
-    - Burst
     - SemiAuto
     selectedMode: SemiAuto
   - type: CursorOffsetRequiresWield

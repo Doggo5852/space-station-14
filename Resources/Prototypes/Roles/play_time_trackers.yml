@@ -47,6 +47,18 @@
   id: JobDetective
 
 - type: playTimeTracker
+  id: JobUSRifleman
+
+- type: playTimeTracker
+  id: JobUSVehicleCrew
+
+- type: playTimeTracker
+  id: JobUSMMG
+
+- type: playTimeTracker
+  id: JobUSMedic
+
+- type: playTimeTracker
   id: JobERTChaplain
 
 - type: playTimeTracker

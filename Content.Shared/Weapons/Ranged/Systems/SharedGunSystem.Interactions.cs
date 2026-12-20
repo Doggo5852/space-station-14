@@ -20,6 +20,11 @@ public abstract partial class SharedGunSystem
                 ("mode", GetLocSelector(component.SelectedMode))));
             args.PushMarkup(Loc.GetString("gun-fire-rate-examine", ("color", FireRateExamineColor),
                 ("fireRate", $"{component.FireRateModified:0.0}")));
+            if (component.DurabilityEnabled)
+            {
+            args.PushMarkup(Loc.GetString("gun-durability-examine", ("color", FireRateExamineColor),
+                ("durability", $"{component.Durability:0}")));
+            }
         }
     }
 

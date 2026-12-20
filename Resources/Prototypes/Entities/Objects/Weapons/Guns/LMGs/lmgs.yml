@@ -122,6 +122,9 @@
   - type: Gun
     minAngle: 20.8
     maxAngle: 38
+    overheatPerShot: 1.05
+    overheatDecay: 1.2
+    overheatDamageThreshold: 75
     projectileSpeed: 33
     angleIncrease: 0.2
     angleDecay: 2
@@ -167,6 +170,9 @@
   - type: Gun
     minAngle: 20.1
     maxAngle: 36
+    overheatPerShot: 1.45
+    overheatDecay: 1.15
+    overheatDamageThreshold: 40
     projectileSpeed: 50
     angleIncrease: 0.15
     angleDecay: 2
@@ -220,7 +226,11 @@
     pvsIncrease: 0.9
   - type: Gun
     minAngle: 20.4
-    maxAngle: 42
+    maxAngle: 40
+    durability: 2200
+    overheatDecay: 2.1
+    overheatPerShot: 1.9
+    overheatDamageThreshold: 30
     projectileSpeed: 55
     angleIncrease: 1
     angleDecay: 5

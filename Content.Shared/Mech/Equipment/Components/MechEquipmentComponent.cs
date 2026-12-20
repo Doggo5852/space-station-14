@@ -24,6 +24,23 @@ public sealed partial class MechEquipmentComponent : Component
     [DataField]
     public float UtilitySlotUse = 0;
 
+    [DataField]
+    public float WeaponReloadFromStowed = 1;
+    [DataField]
+    public float WeaponMaxReadyRack = 10;
+    [DataField]
+    public float WeaponCurrentReadyRack = 10;
+    [DataField]
+    public bool PreventWeaponFireWhileReloading = false;
+    [DataField]
+    public bool WeaponReloadable = false;
+    [DataField]
+    public bool WeaponReloading = false;
+    [DataField]
+    public TimeSpan? ReloadTimeSpan;
+    [DataField]
+    public float WeaponMoveToReadyRackTime = 15;
+
     /// <summary>
     /// The mech that the equipment is inside of.
     /// </summary>

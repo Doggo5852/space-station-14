@@ -175,6 +175,21 @@ public sealed partial class GunComponent : Component
     [DataField, AutoNetworkedField]
     public float Durability = 1000f;
 
+    [DataField]
+    public TimeSpan? OverheatedTimeSpan;
+
+    [DataField, AutoNetworkedField]
+    public float Overheat = 0f;
+
+    [DataField, AutoNetworkedField]
+    public float OverheatPerShot = 1f;
+
+    [DataField, AutoNetworkedField]
+    public float OverheatDamageThreshold = 50f;
+
+    [DataField, AutoNetworkedField]
+    public float OverheatDecay = 1f;
+
     [DataField, AutoNetworkedField]
     public bool DurabilityEnabled = true;
 

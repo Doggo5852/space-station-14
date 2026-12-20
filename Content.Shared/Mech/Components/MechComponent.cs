@@ -188,6 +188,8 @@ public sealed partial class MechComponent : Component
     [DataField]
     public EntProtoId MechLoftToggleAction = "ActionMechToggleMissileMode";
     [DataField]
+    public EntProtoId MechMoveAmmoToReadyRack = "ActionMechMoveAmmoToReadyRack";
+    [DataField]
     public EntProtoId MechUiAction = "ActionMechOpenUI";
     [DataField]
     public EntProtoId MechEjectAction = "ActionMechEject";
@@ -211,5 +213,6 @@ public sealed partial class MechComponent : Component
     [DataField] public EntityUid? MechLoftToggleEntity;
     [DataField] public EntityUid? MechCycleActionEntity;
     [DataField] public EntityUid? MechUiActionEntity;
+    [DataField] public EntityUid? MechMoveAmmoToReadyRackEntity;
     [DataField] public EntityUid? MechEjectActionEntity;
 }

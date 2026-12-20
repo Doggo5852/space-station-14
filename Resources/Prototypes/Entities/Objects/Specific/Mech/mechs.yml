@@ -1399,7 +1399,7 @@
 - type: entity
   id: WeaponMechM256
   name: M256
-  description: "Uses 120mm shells. The ammo rack allows for 10 rounds in total to be stowed. Can be fit on: M1A1."
+  description: "Uses 120mm shells. The ammo rack allows for 30 rounds in total to be stowed. Can be fit on: M1A1."
   suffix: Mech Weapon, Gun, Combat, Rifle
   parent: BaseMechWeaponRange
   components:
@@ -1407,6 +1407,11 @@
     sprite: Objects/Specific/Mech/mecha_equipment.rsi
     state: mecha_uac2
   - type: MechEquipment
+    weaponReloadable: true
+    weaponReloadFromStowed: 1
+    weaponMaxReadyRack: 8
+    weaponCurrentReadyRack: 8
+    weaponMoveToReadyRackTime: 10
     installDuration: 4
     primarySlotUse: 1
     secondarySlotUse: 0
@@ -1429,7 +1434,7 @@
     - M1
   - type: AmmoCounter
   - type: BallisticAmmoProvider
-    capacity: 10
+    capacity: 30
     proto: null
     whitelist:
       tags:
@@ -1447,6 +1452,11 @@
     sprite: Objects/Weapons/Guns/HMGs/m242.rsi
     state: m242
   - type: MechEquipment
+    weaponReloadable: true
+    weaponReloadFromStowed: 60
+    weaponMaxReadyRack: 150
+    weaponCurrentReadyRack: 150
+    weaponMoveToReadyRackTime: 30
     installDuration: 4
     primarySlotUse: 1
     secondarySlotUse: 0
@@ -1455,6 +1465,8 @@
   - type: Gun
     projectileSpeed: 40
     durability: 5000
+    overheatDecay: 0.18
+    overheatDamageThreshold: 560
     fireRate: 3.3
     minAngle: 1
     maxAngle: 2
@@ -1485,8 +1497,13 @@
   - type: Sprite
     scale: 0.9, 0.9
     sprite: Objects/Weapons/Guns/HMGs/m242.rsi
-    state: m242
+    state: 2A42
   - type: MechEquipment
+    weaponReloadable: true
+    weaponReloadFromStowed: 60
+    weaponMaxReadyRack: 60
+    weaponCurrentReadyRack: 60
+    weaponMoveToReadyRackTime: 15
     installDuration: 4
     primarySlotUse: 1
     secondarySlotUse: 0
@@ -1494,6 +1511,8 @@
     utilitySlotUse: 0
   - type: Gun
     projectileSpeed: 55
+    overheatDecay: 0.85
+    overheatDamageThreshold: 15
     durability: 5000
     fireRate: 13.3
     minAngle: 1
@@ -1509,7 +1528,7 @@
     - Wiesel
   - type: AmmoCounter
   - type: BallisticAmmoProvider
-    capacity: 220
+    capacity: 240
     proto: null
     whitelist:
       tags:
@@ -1518,8 +1537,8 @@
 
 - type: entity
   id: WeaponMech2A42
-  name: 2A42
-  description: "Uses 125mm shells. The ammo rack allows for 8 rounds in total to be stowed. Can be fit on: T-72."
+  name: 2A46M
+  description: "Uses 125mm shells. The ammo rack allows for 30 rounds in total to be stowed. Can be fit on: T-72."
   suffix: Mech Weapon, Gun, Combat, Rifle
   parent: WeaponMechM256
   components:
@@ -1527,6 +1546,11 @@
     sprite: Objects/Specific/Mech/mecha_equipment.rsi
     state: mecha_uac2
   - type: MechEquipment
+    weaponReloadable: true
+    weaponReloadFromStowed: 1
+    weaponMaxReadyRack: 8
+    weaponCurrentReadyRack: 8
+    weaponMoveToReadyRackTime: 10
     installDuration: 4
     primarySlotUse: 1
     secondarySlotUse: 0
@@ -1549,7 +1573,7 @@
     - T72
   - type: AmmoCounter
   - type: BallisticAmmoProvider
-    capacity: 8
+    capacity: 30
     proto: null
     whitelist:
       tags:
@@ -1557,7 +1581,7 @@
 
 - type: entity
   id: WeaponMech2A46M
-  name: 2A46M
+  name: 2A42
   description: "Uses 30x165mm shells. Can be fit on: BMP-2."
   suffix: Mech Weapon, Gun, Combat, Rifle
   parent: WeaponMechM256
@@ -1567,11 +1591,18 @@
     fireRate: 6.5
     minAngle: 2
     durability: 4000
+    overheatDecay: 0.18
+    overheatDamageThreshold: 500
     maxAngle: 5
     selectedMode: FullAuto
     availableModes:
       - FullAuto
   - type: MechEquipment
+    weaponReloadable: true
+    weaponReloadFromStowed: 60
+    weaponMaxReadyRack: 200
+    weaponCurrentReadyRack: 200
+    weaponMoveToReadyRackTime: 10
     installDuration: 4
     primarySlotUse: 1
     secondarySlotUse: 0
@@ -1664,6 +1695,11 @@
     sprite: Objects/Weapons/Guns/HMGs/m242.rsi
     state: bgmtwinlauncher
   - type: MechEquipment
+    weaponReloadable: true
+    weaponReloadFromStowed: 2
+    weaponMaxReadyRack: 2
+    weaponCurrentReadyRack: 2
+    weaponMoveToReadyRackTime: 20
     installDuration: 2.5
     primarySlotUse: 0
     secondarySlotUse: 1
@@ -1685,7 +1721,7 @@
     - M3
   - type: AmmoCounter
   - type: BallisticAmmoProvider
-    capacity: 2
+    capacity: 12
     proto: null
     whitelist:
       tags:
@@ -1704,6 +1740,11 @@
     sprite: Objects/Weapons/Guns/HMGs/m242.rsi
     state: bgmtwinlauncher
   - type: MechEquipment
+    weaponReloadable: true
+    weaponReloadFromStowed: 4
+    weaponMaxReadyRack: 4
+    weaponCurrentReadyRack: 4
+    weaponMoveToReadyRackTime: 30
     installDuration: 2.5
     primarySlotUse: 0
     secondarySlotUse: 1
@@ -1726,7 +1767,7 @@
     - Wiesel
   - type: AmmoCounter
   - type: BallisticAmmoProvider
-    capacity: 4
+    capacity: 16
     proto: null
     whitelist:
       tags:
@@ -1746,6 +1787,11 @@
     sprite: Objects/Weapons/Guns/HMGs/m242.rsi
     state: bgmtwinlauncher
   - type: MechEquipment
+    weaponReloadable: true
+    weaponReloadFromStowed: 1
+    weaponMaxReadyRack: 1
+    weaponCurrentReadyRack: 1
+    weaponMoveToReadyRackTime: 15
     installDuration: 1
     primarySlotUse: 0
     secondarySlotUse: 1
@@ -1768,7 +1814,7 @@
     - Wiesel
   - type: AmmoCounter
   - type: BallisticAmmoProvider
-    capacity: 1
+    capacity: 12
     proto: null
     whitelist:
       tags:
@@ -1787,6 +1833,11 @@
     sprite: Objects/Specific/Mech/mecha_equipment.rsi
     state: mecha_uac2
   - type: MechEquipment
+    weaponReloadable: true
+    weaponReloadFromStowed: 1
+    weaponMaxReadyRack: 1
+    weaponCurrentReadyRack: 1
+    weaponMoveToReadyRackTime: 15
     installDuration: 2
     primarySlotUse: 0
     secondarySlotUse: 1
@@ -1806,7 +1857,7 @@
     tags:
     - BMP2
   - type: BallisticAmmoProvider
-    capacity: 1
+    capacity: 12
     proto: null
     whitelist:
       tags:

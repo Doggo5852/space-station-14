@@ -81,6 +81,10 @@ public sealed partial class MechMissileLoftToggleEvent : InstantActionEvent
 {
 }
 
+public sealed partial class MechMoveAmmoToReadyRackEvent : InstantActionEvent
+{
+}
+
 public sealed partial class MechOpenUiEvent : InstantActionEvent
 {
 }

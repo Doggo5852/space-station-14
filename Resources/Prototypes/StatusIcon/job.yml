@@ -486,3 +486,38 @@
     sprite: *icon-rsi
     state: Unknown
   jobName: job-name-unknown
+
+# US army
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconUSRifleman
+  icon:
+    sprite: *icon-rsi
+    state: USRifleman
+  jobName: job-name-us-rifleman
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconUSTankCrew
+  icon:
+    sprite: *icon-rsi
+    state: USTankCrew
+  jobName: job-name-us-vehicle-crew
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconUSMMG
+  icon:
+    sprite: *icon-rsi
+    state: USMMG
+  jobName: job-name-us-machinegunner
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconUSMedic
+  icon:
+    sprite: *icon-rsi
+    state: USMedic
+  jobName: job-name-us-medic
+

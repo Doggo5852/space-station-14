@@ -242,17 +242,19 @@
     minAngle: -19
     maxAngle: -16
   - type: Gun
-    minAngle: 22
-    maxAngle: 28.5
+    minAngle: 21
+    maxAngle: 23.5
     fireRate: 13.3
-    durability: 520
+    overheatDamageThreshold: 13
+    overheatDecay: 2.8
+    durability: 900
     selectedMode: FullAuto
     availableModes:
       - FullAuto
       - SemiAuto
   - type: SpeedModifiedOnWield
-    sprintModifier: 0.89
-    walkModifier: 0.89
+    sprintModifier: 0.96
+    walkModifier: 0.96
   - type: ClothingSpeedModifier
     sprintModifier: 0.99
     walkModifier: 0.99
@@ -260,7 +262,7 @@
   - type: Item
     size: Large
     shape:
-    - 0,0,3,1
+    - 0,0,3,2
 
 
 - type: entity

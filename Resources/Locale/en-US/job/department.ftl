@@ -10,3 +10,6 @@ department-Silicon = Silicon
 department-Specific = Station specific
 
 department-Unknown = Unknown
+
+department-usarmy = United States Army
+department-ussrarmy = Soviet Army

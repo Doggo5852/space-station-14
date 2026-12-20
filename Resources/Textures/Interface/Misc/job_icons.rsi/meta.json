@@ -198,6 +198,27 @@
         },
         {
             "name": "ParadoxClone"
+        },
+        {
+            "name": "USRifleman"
+        },
+        {
+            "name": "USLAT"
+        },
+        {
+            "name": "USATSpec"
+        },
+        {
+            "name": "USTankCrew"
+        },
+        {
+            "name": "USMarksman"
+        },
+        {
+            "name": "USMedic"
+        },
+        {
+            "name": "USMMG"
         }
     ]
 }

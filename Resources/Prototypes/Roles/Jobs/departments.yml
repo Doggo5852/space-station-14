@@ -7,6 +7,20 @@
   - CargoTechnician
   - Quartermaster
   - SalvageSpecialist
+  editorHidden: true
+
+- type: department
+  id: USArmy
+  name: department-usarmy
+  description: department-Command-description
+  color: "#334E6D"
+  roles:
+  - USRifleman
+  - USVehicleCrew
+  - USMedic
+  - USMMG
+  primary: false
+  weight: 500
 
 - type: department
   id: Civilian
@@ -32,6 +46,7 @@
   - Visitor
   - Zookeeper
   - ServiceWorker
+  editorHidden: true
 
 - type: department
   id: CentralCommand
@@ -74,6 +89,7 @@
   - ERTEngineer
   - DeathSquad
   primary: false
+  editorHidden: true
   weight: 100
 
 - type: department
@@ -86,6 +102,7 @@
   - ChiefEngineer
   - StationEngineer
   - TechnicalAssistant
+  editorHidden: true
 
 - type: department
   id: Medical
@@ -99,6 +116,7 @@
   - MedicalIntern
   - Psychologist
   - Paramedic
+  editorHidden: true
 
 - type: department
   id: Security
@@ -112,6 +130,7 @@
   - SecurityOfficer
   - Detective
   - Warden
+  editorHidden: true
 
 - type: department
   id: Science
@@ -122,6 +141,7 @@
   - ResearchDirector
   - Scientist
   - ResearchAssistant
+  editorHidden: true
 
 - type: department
   id: Silicon
@@ -131,6 +151,7 @@
   roles:
   - Borg
   - StationAi
+  editorHidden: true
 
 - type: department
   id: Specific
@@ -144,3 +165,4 @@
   - Zookeeper
   - Psychologist
   primary: false
+  editorHidden: true

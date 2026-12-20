@@ -57,6 +57,7 @@ public abstract partial class SharedMechSystem : EntitySystem
         SubscribeLocalEvent<MechComponent, MechSwapToFiveEquipmentEvent>(OnSwapToSlotFive);
         SubscribeLocalEvent<MechComponent, MechIRCMToggleEvent>(OnIRCMToggle);
         SubscribeLocalEvent<MechComponent, MechMissileLoftToggleEvent>(OnMissileModeToggle);
+        SubscribeLocalEvent<MechComponent, MechMoveAmmoToReadyRackEvent>(OnMoveAmmoToReadyRack);
         SubscribeLocalEvent<MechComponent, MechEjectPilotEvent>(OnEjectPilotEvent);
         SubscribeLocalEvent<MechComponent, UserActivateInWorldEvent>(RelayInteractionEvent);
         SubscribeLocalEvent<MechComponent, ComponentStartup>(OnStartup);
@@ -80,7 +81,7 @@ public abstract partial class SharedMechSystem : EntitySystem
         args.Handled = true;
         CycleEquipment(uid);
     }
-    
+
     private void OnSwapToSlotOne(EntityUid uid, MechComponent component, MechSwapToOneEquipmentEvent args)
     {
         if (args.Handled)
@@ -123,6 +124,52 @@ public abstract partial class SharedMechSystem : EntitySystem
         SelectEquipmentSlot(uid, 4, component);
     }
 
+    private void OnMoveAmmoToReadyRack(EntityUid uid, MechComponent component, MechMoveAmmoToReadyRackEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        args.Handled = true;
+        if (component.CurrentSelectedEquipment != null)
+        {
+            var selectedWeapon = component.CurrentSelectedEquipment;
+            if (TryComp<MechEquipmentComponent>(selectedWeapon, out var selectedWeaponComponent))
+            {
+                if (selectedWeaponComponent.WeaponReloadable && selectedWeaponComponent.WeaponMaxReadyRack > selectedWeaponComponent.WeaponCurrentReadyRack)
+                {
+                    if (!selectedWeaponComponent.WeaponReloading)
+                    {
+                        selectedWeaponComponent.ReloadTimeSpan = _timing.CurTime;
+                    }
+
+                    selectedWeaponComponent.WeaponReloading = true;
+                    if (_net.IsServer)
+                    {
+                        _popup.PopupEntity("Reload ready in: ", uid);
+                    }
+                    if (selectedWeaponComponent.ReloadTimeSpan != null)
+                    {
+                        if ((_timing.CurTime - selectedWeaponComponent.ReloadTimeSpan.Value).TotalSeconds > selectedWeaponComponent.WeaponMoveToReadyRackTime)
+                        {
+                            // Reload success
+                            if (_net.IsServer)
+                            {
+                                _popup.PopupEntity("Weapon reloaded", uid);
+                            }
+                            selectedWeaponComponent.WeaponCurrentReadyRack += selectedWeaponComponent.WeaponReloadFromStowed;
+                            if (selectedWeaponComponent.WeaponCurrentReadyRack > selectedWeaponComponent.WeaponMaxReadyRack)
+                            {
+                                selectedWeaponComponent.WeaponCurrentReadyRack = selectedWeaponComponent.WeaponMaxReadyRack;
+                            }
+                            selectedWeaponComponent.WeaponReloading = false;
+                        }
+                    }
+
+                }
+            }
+        }
+    }
+
     private void OnIRCMToggle(EntityUid uid, MechComponent component, MechIRCMToggleEvent args)
     {
         if (args.Handled)
@@ -139,7 +186,7 @@ public abstract partial class SharedMechSystem : EntitySystem
                 _actions.SetToggled(component.MechIRCMToggleEntity, ircmComp.Enabled);
                 if (_net.IsServer)
                 {
-                _popup.PopupEntity("IRCM disabled", uid);
+                    _popup.PopupEntity("IRCM disabled", uid);
                 }
             }
             if (!ircmComp.Enabled && !changed)
@@ -149,7 +196,7 @@ public abstract partial class SharedMechSystem : EntitySystem
                 _actions.SetToggled(component.MechIRCMToggleEntity, ircmComp.Enabled);
                 if (_net.IsServer)
                 {
-                _popup.PopupEntity("IRCM enabled", uid);
+                    _popup.PopupEntity("IRCM enabled", uid);
                 }
             }
         }
@@ -266,6 +313,7 @@ public abstract partial class SharedMechSystem : EntitySystem
         _actions.AddAction(pilot, ref component.MechSwapToFiveEquipmentEntity, component.MechSwapToFiveAction, mech);
         _actions.AddAction(pilot, ref component.MechIRCMToggleEntity, component.MechIRCMToggleAction, mech);
         _actions.AddAction(pilot, ref component.MechLoftToggleEntity, component.MechLoftToggleAction, mech);
+        _actions.AddAction(pilot, ref component.MechMoveAmmoToReadyRackEntity, component.MechMoveAmmoToReadyRack, mech);
     }
 
     private void RemoveUser(EntityUid mech, EntityUid pilot)
@@ -334,7 +382,7 @@ public abstract partial class SharedMechSystem : EntitySystem
 
         Dirty(uid, component);
     }
-    
+
     public void SelectEquipmentSlot(EntityUid uid, int slot, MechComponent? component = null)
     {
         if (!Resolve(uid, ref component))
@@ -358,7 +406,7 @@ public abstract partial class SharedMechSystem : EntitySystem
         Dirty(uid, component);
     }
 
-    
+
 
     /// <summary>
     /// Inserts an equipment item into the mech.

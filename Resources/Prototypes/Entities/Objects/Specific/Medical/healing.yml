@@ -818,7 +818,7 @@
   name: pill canister
   parent: PillCanister
   id: PillCanisterBicaridine
-  suffix: Bicaridine 10u, 5
+  suffix: Bicaridine 10u, 10
   components:
   - type: Label
     currentLabel: bicaridine 10u

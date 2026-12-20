@@ -17,6 +17,7 @@ using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
 using Content.Shared.Weapons.Reflect;
 using Content.Shared.Damage.Components;
+using Robust.Shared.Timing;
 using Content.Server.Popups;
 using Content.Shared.Popups;
 using Robust.Shared.Audio;
@@ -38,6 +39,7 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly SharedMapSystem _map = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private readonly IGameTiming _gameTiming = default!;
 
     private const float DamagePitchVariation = 0.05f;
 
@@ -85,26 +87,43 @@ public sealed partial class GunSystem : SharedGunSystem
         var angle = GetRecoilAngle(Timing.CurTime, gun, mapDirection.ToAngle());
 
         var gunCoords = Transform(gunUid).Coordinates;
+
+        if (TryComp<MechEquipmentComponent>(gunUid, out var mechEquip))
+        {
+            if (mechEquip.WeaponCurrentReadyRack <= 0 && mechEquip.WeaponReloadable)
+            {
+                return;
+            }
+            mechEquip.WeaponCurrentReadyRack -= 1;
+        }
+
+        // Durability
         if (gun.DurabilityEnabled)
         {
-        gun.Durability = gun.Durability - 1;
-        if (gun.Durability <= 0)
-        {
-            gun.FireRate = 0;
-            gun.FireRateModified = 0;
-        }
-        if (gun.Durability == 750 || gun.Durability == 1200 || gun.Durability == 90)
-        {
-            _popup.PopupCoordinates("The bolt lags a bit", gunCoords, PopupType.SmallCaution);
-        }
-        if (gun.Durability == 450 || gun.Durability == 250 || gun.Durability == 180)
-        {
-            _popup.PopupCoordinates("The gun locks up for a second", gunCoords, PopupType.SmallCaution);
-        }
-        if (gun.Durability == 120 || gun.Durability == 60 || gun.Durability == 45 || gun.Durability == 30 || gun.Durability == 25 || gun.Durability == 15 || gun.Durability == 10 || gun.Durability == 5)
-        {
-            _popup.PopupCoordinates("The gun makes a loud clicking noise", gunCoords, PopupType.SmallCaution);
-        }
+            // Overheat only affects durability, so i put it here
+            if (gun.OverheatedTimeSpan != null)
+            {
+                var timePassed = (float)(_gameTiming.CurTime - gun.OverheatedTimeSpan.Value).TotalSeconds;
+                var cooledAmount = gun.OverheatDecay * timePassed;
+                gun.Overheat -= cooledAmount;
+                if (gun.Overheat < 0)
+                {
+                    gun.Overheat = 0;
+                }
+            }
+            gun.OverheatedTimeSpan = _gameTiming.CurTime;
+            gun.Overheat += gun.OverheatPerShot;
+
+            if (gun.OverheatDamageThreshold != 0)
+            {
+                gun.Durability -= 1 * (gun.Overheat / gun.OverheatDamageThreshold);
+            }
+
+            if (gun.Durability <= 0)
+            {
+                gun.FireRate = 0;
+                gun.FireRateModified = 0;
+            }
         }
 
         // If applicable, this ensures the projectile is parented to grid on spawn, instead of the map.

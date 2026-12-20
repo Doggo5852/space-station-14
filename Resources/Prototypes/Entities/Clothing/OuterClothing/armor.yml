@@ -543,11 +543,11 @@
 - type: entity
   parent: ClothingOuterArmorBase
   id: moe armor vest (15 slow)
-  suffix: 12%
+  suffix: 4%
   components:
   - type: ClothingSpeedModifier
-    sprintModifier: 0.87
-    walkModifier: 0.87
+    sprintModifier: 0.96
+    walkModifier: 0.96
 
 - type: entity
   parent: ClothingOuterArmorBase
