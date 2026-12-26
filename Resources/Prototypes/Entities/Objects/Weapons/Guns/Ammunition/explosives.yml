@@ -261,6 +261,35 @@
     proto: BulletSPIKESRRaider
 
 - type: entity
+  id: CartridgeMissileSpikeLR
+  name: Spike LR
+  parent: CartridgeMissileSpikeSR
+  description: Long range variant of the Spike missile. It features a low-visibility smoke motor.
+  components:
+  - type: Tag
+    tags:
+      - CartridgeSpikeLR
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,7,2
+  - type: CartridgeAmmo
+    proto: BulletSPIKELR
+
+- type: entity
+  id: CartridgeMissileSpikeLRRaider
+  name: Spike LR
+  suffix: raider
+  parent: CartridgeMissileSpikeLR
+  description: Short range variant of the Spike missile. It features a low-visibility smoke motor at the cost of maximum velocity.
+  components:
+  - type: Tag
+    tags:
+      - CartridgeSpikeLR
+  - type: CartridgeAmmo
+    proto: BulletSPIKELRRaider
+
+- type: entity
   id: CartridgeMissileFGM148Raider
   name: FGM-148
   parent: CartridgeMissileBGM71F

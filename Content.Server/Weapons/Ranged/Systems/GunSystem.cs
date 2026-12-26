@@ -88,15 +88,6 @@ public sealed partial class GunSystem : SharedGunSystem
 
         var gunCoords = Transform(gunUid).Coordinates;
 
-        if (TryComp<MechEquipmentComponent>(gunUid, out var mechEquip))
-        {
-            if (mechEquip.WeaponCurrentReadyRack <= 0 && mechEquip.WeaponReloadable)
-            {
-                return;
-            }
-            mechEquip.WeaponCurrentReadyRack -= 1;
-        }
-
         // Durability
         if (gun.DurabilityEnabled)
         {

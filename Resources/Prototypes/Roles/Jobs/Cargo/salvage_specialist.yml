@@ -384,3 +384,25 @@
     jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
     id: SalvagePDA
     ears: ClothingHeadsetCargo
+
+
+
+#vehicle
+
+- type: startingGear
+  id: RaiderBTR70
+  inhand:
+    - pktbattery
+    #kpvt
+
+- type: startingGear
+  id: RaiderBMP2PKT
+  inhand:
+    - 2A42battery
+    - pktbattery
+
+- type: startingGear
+  id: RaiderBMP2Missile
+  inhand:
+    - 2A42battery
+    #missile

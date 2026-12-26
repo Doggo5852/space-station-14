@@ -330,6 +330,19 @@ public abstract partial class SharedGunSystem : EntitySystem
         var attemptEv = new AttemptShootEvent(user, null);
         RaiseLocalEvent(gunUid, ref attemptEv);
 
+        if (TryComp<MechEquipmentComponent>(gunUid, out var mechEquip))
+        {
+            if (mechEquip.WeaponCurrentReadyRack <= 0 && mechEquip.WeaponReloadable)
+            {
+                return false;
+            }
+            if (mechEquip.PreventWeaponFireWhileReloading && mechEquip.WeaponReloading)
+            {
+                return false;
+            }
+            mechEquip.WeaponCurrentReadyRack -= 1;
+        }
+
         if (attemptEv.Cancelled)
         {
             if (attemptEv.Message != null)

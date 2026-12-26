@@ -516,6 +516,28 @@
           removeKeyOnFinish: false
 
 - type: htnCompound
+  id: ToBMP2AttackMarkerCompound
+  branches:
+    - tasks:
+      - !type:HTNPrimitiveTask
+        operator: !type:UtilityOperator
+          proto: NearbyIFVAttackRaiderMarker
+      - !type:HTNPrimitiveTask
+        preconditions:
+          - !type:CoordinatesNotInRangePrecondition
+            targetKey: TargetCoordinates
+            rangeKey: AttackRange
+          - !type:NotHurtPrecondition
+            maxDamage: 320
+          - !type:GunAmmoPrecondition
+            minPercent: 0.6
+        operator: !type:MoveToOperator
+          pathfindInPlanning: true
+          targetKey: TargetCoordinates
+          rangeKey: AttackRange
+          removeKeyOnFinish: false
+
+- type: htnCompound
   id: ToATGMAttackMarkerCompound
   branches:
     - tasks:
@@ -754,6 +776,7 @@
         - !type:HTNCompoundTask
           task: HealSelf
 
+#vehicle
 
 - type: htnCompound
   id: AdvancedBTRHostileCompound #each vehicle might have different health values
@@ -766,13 +789,35 @@
           task: ToRepairMarkerCriticalLowAmmoCompound
     - tasks:
         - !type:HTNCompoundTask
-          task: InnateRangedCombatCompound
+          task: GunCombatBTRPKTCompound
     - tasks:
         - !type:HTNCompoundTask
           task: ToRepairMarkerLowAmmoCompound
     - tasks:
         - !type:HTNCompoundTask
           task: ToBTRAttackMarkerCompound
+
+- type: htnCompound
+  id: AdvancedBMP2PKTHostileCompound
+  branches:
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ToRepairMarkerBTRCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ToRepairMarkerCriticalLowAmmoCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: GunCombatBMP2AutocannonCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: GunCombatBMP2PKTCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ToRepairMarkerLowAmmoCompound
+    - tasks:
+        - !type:HTNCompoundTask
+          task: ToBMP2AttackMarkerCompound
 
 #ATGM
 

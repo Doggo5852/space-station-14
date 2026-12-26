@@ -1,0 +1,141 @@
+- type: job
+  id: USRifleman
+  name: job-name-us-rifleman
+  description: job-description-usrifleman
+  playTimeTracker: JobUSRifleman
+  startingGear: USRiflemanGear
+  icon: "JobIconUSRifleman"
+  supervisors: job-supervisors-hos
+  canBeAntag: false
+  access:
+  - Research
+  - Command
+  - Maintenance
+  - ResearchDirector
+
+
+- type: startingGear
+  id: USRiflemanGear
+  equipment:
+    eyes: ClothingEyesGlassesSecurity
+    head: ClothingHeadHelmetPASGT
+    id: RnDPDA
+    jumpsuit: ClothingUniformJumpsuitBDU
+    ears: ClothingHeadsetSecurity
+    belt: ClothingAliceStandardChestrig
+    back: ClothingBackpack
+    mask: ClothingMaskNeckGaiter
+    shoes: ClothingShoesBootsCombatFilled
+    gloves: ClothingHandsGlovesCombat
+  storage:
+    back:
+    - Brutepack
+    - Brutepack
+    - PillCanisterBicaridine
+    - MedTekCartridge
+    - AstroNavCartridge
+    - Binoculars
+
+- type: startingGear
+  id: USMedicGear
+  equipment:
+    eyes: ClothingEyesGlassesSecurity
+    head: ClothingHeadHelmetPASGT
+    id: RnDPDA
+    jumpsuit: ClothingUniformJumpsuitBDU
+    ears: ClothingHeadsetSecurity
+    belt: ClothingAliceStandardChestrig
+    back: ClothingBackpack
+    mask: ClothingMaskNeckGaiter
+    shoes: ClothingShoesBootsCombatFilled
+    gloves: ClothingHandsGlovesCombat
+  storage:
+    back:
+    - Brutepack
+    - Brutepack
+    - Brutepack
+    - Brutepack
+    - PillCanisterBicaridine
+    - PillCanisterBicaridine
+    - PillCanisterBicaridine
+    - PillCanisterDermaline
+    - ChemistryBottlePeridaxon
+    - ChemistryBottleTramadol
+    - ChemistryBottleTramadol
+    - ChemistryBottleTramadol
+    - ChemistryBottleMannitol
+    - DefibrillatorCompact
+    - Syringe
+    - Syringe
+    - MedTekCartridge
+    - AstroNavCartridge
+    - Binoculars
+
+- type: startingGear
+  id: USMMGGear
+  equipment:
+    eyes: ClothingEyesGlassesSecurity
+    head: ClothingHeadHelmetPASGT
+    id: RnDPDA
+    jumpsuit: ClothingUniformJumpsuitBDU
+    ears: ClothingHeadsetSecurity
+    belt: ClothingAliceMachinegunnerChestrig
+    back: ClothingBackpack
+    mask: ClothingMaskNeckGaiter
+    shoes: ClothingShoesBootsCombatFilled
+    gloves: ClothingHandsGlovesCombat
+  storage:
+    back:
+    - Brutepack
+    - Brutepack
+    - PillCanisterBicaridine
+    - MedTekCartridge
+    - AstroNavCartridge
+    - Binoculars
+
+
+- type: job
+  id: USVehicleCrew
+  name: job-name-us-vehicle-crew
+  description: job-description-usrifleman
+  playTimeTracker: JobUSVehicleCrew
+  startingGear: USRiflemanGear
+  icon: "JobIconUSTankCrew"
+  supervisors: job-supervisors-hos
+  canBeAntag: false
+  access:
+  - Research
+  - Command
+  - Maintenance
+  - ResearchDirector
+
+
+- type: job
+  id: USMMG
+  name: job-name-us-machinegunner
+  description: job-description-usrifleman
+  playTimeTracker: JobUSMMG
+  startingGear: USMMGGear
+  icon: "JobIconUSMMG"
+  supervisors: job-supervisors-hos
+  canBeAntag: false
+  access:
+  - Research
+  - Command
+  - Maintenance
+  - ResearchDirector
+
+- type: job
+  id: USMedic
+  name: job-name-us-medic
+  description: job-description-usrifleman
+  playTimeTracker: JobUSMedic
+  startingGear: USMedicGear
+  icon: "JobIconUSMedic"
+  supervisors: job-supervisors-hos
+  canBeAntag: false
+  access:
+  - Research
+  - Command
+  - Maintenance
+  - ResearchDirector

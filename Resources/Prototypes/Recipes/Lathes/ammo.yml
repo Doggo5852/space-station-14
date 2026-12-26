@@ -499,6 +499,13 @@
     Steel: 2265
 
 - type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: PKMMagBig
+  result: PKMMagBig
+  materials:
+    Steel: 5265
+
+- type: latheRecipe
   parent: BaseAmmoBoxRecipe
   id: MagazineLightRifleCash
   result: MagazineLightRifle

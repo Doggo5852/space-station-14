@@ -490,7 +490,7 @@
   - type: CanMoveInAir
   - type: Damageable
     damageContainer: Inorganic
-    damageModifierSet: MetallicBradley
+    damageModifierSet: MetallicWiesel2
   - type: MobState
   - type: MovementAlwaysTouching
   - type: Repairable
@@ -1452,11 +1452,12 @@
     sprite: Objects/Weapons/Guns/HMGs/m242.rsi
     state: m242
   - type: MechEquipment
+    preventWeaponFireWhileReloading: true
     weaponReloadable: true
-    weaponReloadFromStowed: 60
+    weaponReloadFromStowed: 40
     weaponMaxReadyRack: 150
     weaponCurrentReadyRack: 150
-    weaponMoveToReadyRackTime: 30
+    weaponMoveToReadyRackTime: 15
     installDuration: 4
     primarySlotUse: 1
     secondarySlotUse: 0
@@ -1474,7 +1475,9 @@
     availableModes:
       - FullAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/m2hb.ogg
+      path: /Audio/Weapons/Guns/Gunshots/m242fire.ogg
+      params:
+        volume: 15
   - type: Appearance
   - type: Tag
     tags:
@@ -1499,11 +1502,12 @@
     sprite: Objects/Weapons/Guns/HMGs/m242.rsi
     state: 2A42
   - type: MechEquipment
+    preventWeaponFireWhileReloading: true
     weaponReloadable: true
-    weaponReloadFromStowed: 60
+    weaponReloadFromStowed: 30
     weaponMaxReadyRack: 60
     weaponCurrentReadyRack: 60
-    weaponMoveToReadyRackTime: 15
+    weaponMoveToReadyRackTime: 8
     installDuration: 4
     primarySlotUse: 1
     secondarySlotUse: 0
@@ -1546,6 +1550,7 @@
     sprite: Objects/Specific/Mech/mecha_equipment.rsi
     state: mecha_uac2
   - type: MechEquipment
+    preventWeaponFireWhileReloading: false #autoloader or smth
     weaponReloadable: true
     weaponReloadFromStowed: 1
     weaponMaxReadyRack: 8
@@ -1598,6 +1603,7 @@
     availableModes:
       - FullAuto
   - type: MechEquipment
+    preventWeaponFireWhileReloading: true
     weaponReloadable: true
     weaponReloadFromStowed: 60
     weaponMaxReadyRack: 200
@@ -1695,6 +1701,7 @@
     sprite: Objects/Weapons/Guns/HMGs/m242.rsi
     state: bgmtwinlauncher
   - type: MechEquipment
+    preventWeaponFireWhileReloading: true
     weaponReloadable: true
     weaponReloadFromStowed: 2
     weaponMaxReadyRack: 2
@@ -1740,11 +1747,12 @@
     sprite: Objects/Weapons/Guns/HMGs/m242.rsi
     state: bgmtwinlauncher
   - type: MechEquipment
+    preventWeaponFireWhileReloading: true
     weaponReloadable: true
-    weaponReloadFromStowed: 4
+    weaponReloadFromStowed: 1
     weaponMaxReadyRack: 4
     weaponCurrentReadyRack: 4
-    weaponMoveToReadyRackTime: 30
+    weaponMoveToReadyRackTime: 10
     installDuration: 2.5
     primarySlotUse: 0
     secondarySlotUse: 1
@@ -1787,6 +1795,7 @@
     sprite: Objects/Weapons/Guns/HMGs/m242.rsi
     state: bgmtwinlauncher
   - type: MechEquipment
+    preventWeaponFireWhileReloading: true
     weaponReloadable: true
     weaponReloadFromStowed: 1
     weaponMaxReadyRack: 1
@@ -1833,6 +1842,7 @@
     sprite: Objects/Specific/Mech/mecha_equipment.rsi
     state: mecha_uac2
   - type: MechEquipment
+    preventWeaponFireWhileReloading: true
     weaponReloadable: true
     weaponReloadFromStowed: 1
     weaponMaxReadyRack: 1

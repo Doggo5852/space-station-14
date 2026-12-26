@@ -52,6 +52,18 @@
     lifetime: 480
 
 - type: entity
+  id: WaypointIFVAttack
+  parent: MarkerBase
+  name: IFV Attack Waypoint
+  suffix: 8 minutes
+  components:
+  - type: Sprite
+    state: blue
+  - type: NPCIFVRaiderWaypoint
+  - type: TimedDespawn
+    lifetime: 480
+
+- type: entity
   id: WaypointAttack
   parent: MarkerBase
   name: Attack Waypoint

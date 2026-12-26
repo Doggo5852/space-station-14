@@ -124,6 +124,22 @@ public abstract partial class SharedMechSystem : EntitySystem
         SelectEquipmentSlot(uid, 4, component);
     }
 
+    private string GetEquipmentSelectionPopup(EntityUid? equipment)
+    {
+        if (equipment == null)
+            return "No equipment selected";
+
+        var itemName = Name(equipment.Value);
+
+        if (TryComp<MechEquipmentComponent>(equipment.Value, out var equip)
+            && equip.WeaponReloadable)
+        {
+            return $"{itemName} | Ready rack: {equip.WeaponCurrentReadyRack} shots";
+        }
+
+        return itemName;
+    }
+
     private void OnMoveAmmoToReadyRack(EntityUid uid, MechComponent component, MechMoveAmmoToReadyRackEvent args)
     {
         if (args.Handled)
@@ -141,12 +157,17 @@ public abstract partial class SharedMechSystem : EntitySystem
                     {
                         selectedWeaponComponent.ReloadTimeSpan = _timing.CurTime;
                     }
-
-                    selectedWeaponComponent.WeaponReloading = true;
-                    if (_net.IsServer)
+                    if (selectedWeaponComponent.ReloadTimeSpan != null)
                     {
-                        _popup.PopupEntity("Reload ready in: ", uid);
+                        var elapsed = (_timing.CurTime - selectedWeaponComponent.ReloadTimeSpan.Value).TotalSeconds;
+                        var timeRemaining = Math.Max(0, selectedWeaponComponent.WeaponMoveToReadyRackTime - elapsed);
+                        bool shouldBeReloaded = elapsed > selectedWeaponComponent.WeaponMoveToReadyRackTime;
+                        if (_net.IsServer && !shouldBeReloaded)
+                        {
+                            _popup.PopupEntity($"Reload ready in: {timeRemaining:F1}s", uid);
+                        }
                     }
+                    selectedWeaponComponent.WeaponReloading = true;
                     if (selectedWeaponComponent.ReloadTimeSpan != null)
                     {
                         if ((_timing.CurTime - selectedWeaponComponent.ReloadTimeSpan.Value).TotalSeconds > selectedWeaponComponent.WeaponMoveToReadyRackTime)
@@ -313,7 +334,7 @@ public abstract partial class SharedMechSystem : EntitySystem
         _actions.AddAction(pilot, ref component.MechSwapToFiveEquipmentEntity, component.MechSwapToFiveAction, mech);
         _actions.AddAction(pilot, ref component.MechIRCMToggleEntity, component.MechIRCMToggleAction, mech);
         _actions.AddAction(pilot, ref component.MechLoftToggleEntity, component.MechLoftToggleAction, mech);
-        _actions.AddAction(pilot, ref component.MechMoveAmmoToReadyRackEntity, component.MechMoveAmmoToReadyRack, mech);
+        _actions.AddAction(pilot, ref component.MechMoveAmmoToReadyRackEntity, component.MechMoveAmmoToReadyRackAction, mech);
     }
 
     private void RemoveUser(EntityUid mech, EntityUid pilot)
@@ -373,9 +394,7 @@ public abstract partial class SharedMechSystem : EntitySystem
             ? null
             : allEquipment[equipmentIndex];
 
-        var popupString = component.CurrentSelectedEquipment != null
-            ? Loc.GetString("mech-equipment-select-popup", ("item", component.CurrentSelectedEquipment))
-            : Loc.GetString("mech-equipment-select-none-popup");
+        var popupString = GetEquipmentSelectionPopup(component.CurrentSelectedEquipment);
 
         if (_net.IsServer)
             _popup.PopupEntity(popupString, uid);
@@ -395,10 +414,7 @@ public abstract partial class SharedMechSystem : EntitySystem
 
         component.CurrentSelectedEquipment = allEquipment[slot];
 
-        var popupString = Loc.GetString(
-            "mech-equipment-select-popup",
-            ("item", component.CurrentSelectedEquipment)
-        );
+        var popupString = GetEquipmentSelectionPopup(component.CurrentSelectedEquipment);
 
         if (_net.IsServer)
             _popup.PopupEntity(popupString, uid);

@@ -336,6 +336,17 @@
         preset: TargetDistance
 
 - type: utilityQuery
+  id: NearbyIFVAttackRaiderMarker
+  query:
+    - !type:ComponentQuery
+      components:
+        - type: NPCIFVRaiderWaypoint
+  considerations:
+    - !type:TargetDistanceCon
+      curve: !type:PresetCurve
+        preset: TargetDistance
+
+- type: utilityQuery
   id: NearbyATGMPositionMarker
   query:
     - !type:ComponentQuery

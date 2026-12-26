@@ -619,3 +619,76 @@
     sprintModifier: 0.88
     walkModifier: 0.88
   - type: HeldSpeedModifier
+
+
+#vehicle ai weapons
+
+- type: entity
+  id: pktbattery
+  suffix: Battery
+  parent: WeaponSubMachineGunC20rROW
+  name: PKT
+  description: A somewhat battered combat rifle of a design originating from old Earth. Favored by criminals, militias, and terrorists due to its famed reliability and easy-to-manufacture design. Feeds from 7.62x39mm rifle magazine.
+  components:
+  - type: Gun
+    durabilityEnabled: false
+    burstFireRate: 5
+    shotsPerBurst: 12
+    burstCooldown: 0.6
+    minAngle: 2
+    maxAngle: 13
+    fireRate: 9
+    projectileSpeed: 60
+    selectedMode: FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/lmg.ogg
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/LMGs/fakevehgun.rsi
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+      - state: mag-0
+        map: ["enum.GunVisualLayers.Mag"]
+  - type: ProjectileBatteryAmmoProvider
+    proto: BulletLightRifleMosin
+  - type: ClothingSpeedModifier
+    sprintModifier: 1
+    walkModifier: 1
+  - type: HeldSpeedModifier
+  - type: Battery
+    maxCharge: 20000
+
+- type: entity
+  id: 2A42battery
+  suffix: Battery
+  parent: WeaponSubMachineGunC20rROW
+  name: 2A42
+  description: A somewhat battered combat rifle of a design originating from old Earth. Favored by criminals, militias, and terrorists due to its famed reliability and easy-to-manufacture design. Feeds from 7.62x39mm rifle magazine.
+  components:
+  - type: Gun
+    durabilityEnabled: false
+    burstFireRate: 5
+    shotsPerBurst: 12
+    burstCooldown: 0.6
+    fireRate: 6.5
+    minAngle: 2
+    maxAngle: 5
+    projectileSpeed: 35
+    selectedMode: FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/lmg.ogg
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/LMGs/fakevehgun.rsi
+    layers:
+      - state: base
+        map: ["enum.GunVisualLayers.Base"]
+      - state: mag-0
+        map: ["enum.GunVisualLayers.Mag"]
+  - type: ProjectileBatteryAmmoProvider
+    proto: Bullet30mmShellHEI
+  - type: ClothingSpeedModifier
+    sprintModifier: 1
+    walkModifier: 1
+  - type: HeldSpeedModifier
+  - type: Battery
+    maxCharge: 20000

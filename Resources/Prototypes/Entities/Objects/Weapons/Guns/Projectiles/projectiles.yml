@@ -1085,6 +1085,47 @@
       - state: spikesr
 
 - type: entity
+  parent: BulletBGM71FBase
+  name: Spike LR
+  id: BulletSPIKELRBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WarpPoint
+    follow: true
+  - type: ChasingWalk
+    minSpeed: 8.8
+    maxSpeed: 8.8
+    riseTime: 0.45
+    irccm: true
+    irccmPower: 6
+    turnRate: 0.7
+    missileFeedback: true
+    canLoft: true
+    diveDistance: 1.8
+    smokeTrail: false
+    impulseInterval: 0.1
+    chasingComponent:
+    - type: MechRaiders
+    rotateWithImpulse: true
+    maxChaseRadius: 200
+  - type: PointLight
+    enabled: false
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 5
+    intensitySlope: 5
+    totalIntensity: 20
+    maxTileBreak: 1
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 400
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+      - state: spikesr
+
+- type: entity
   id: Bullet9K111MBase
   name: 9K111M
   parent: BulletBGM71FBase
@@ -1161,10 +1202,29 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: AircraftBLUFOR
+  
 
 - type: entity
   parent: BulletSPIKESRBase
   id: BulletSPIKESRRaider
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ChasingWalk
+    chasingComponent:
+    - type: MechColony
+  - type: AircraftOPFOR
+
+- type: entity
+  parent: BulletSPIKELRBase
+  name: Spike LR
+  id: BulletSPIKELR
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: AircraftBLUFOR
+
+- type: entity
+  parent: BulletSPIKELRBase
+  id: BulletSPIKELRRaider
   categories: [ HideSpawnMenu ]
   components:
   - type: ChasingWalk

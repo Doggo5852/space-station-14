@@ -102,7 +102,7 @@
     useDelay: 0.0
     icon:
       sprite: Interface/Actions/actions_mecha.rsi
-      state: mech_cycle_five
+      state: mech_cycle_equip_on
   - type: InstantAction
     event: !type:MechMoveAmmoToReadyRackEvent
 

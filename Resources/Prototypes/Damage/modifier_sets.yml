@@ -37,6 +37,19 @@
     Piercing: 11
 
 - type: damageModifierSet
+  id: MetallicWiesel2
+  coefficients:
+    Blunt: 0.7
+    Slash: 0.5
+    Piercing: 0.9
+    Shock: 1.2
+    Structural: 0.5
+  flatReductions:
+    Blunt: 5
+    Heat: 5
+    Piercing: 5
+
+- type: damageModifierSet
   id: MetallicBTR
   coefficients:
     Blunt: 0.7

@@ -74,6 +74,15 @@
     - type: NpcFactionMember
       factions:
         - Syndicate
+    - type: Hands #its gonna start throwing them
+      hands:
+        body_part_slot_right_hand:
+          location: Right
+        body_part_slot_left_hand:
+          location: Left
+      sortedHands:
+      - body_part_slot_right_hand
+      - body_part_slot_left_hand
     - type: CombatMode
     - type: MechRaiders
     - type: Sprite
@@ -84,6 +93,9 @@
       layers:
       - map: [ "enum.MechVisualLayers.Base" ]
         state: btr70
+    - type: Loadout
+      prototypes:
+        - RaiderBTR70
     - type: HTN
       rootTask:
         task: AdvancedBTRHostileCompound
@@ -151,28 +163,106 @@
           node: start
         - !type:DoActsBehavior
           acts: ["Destruction"]
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 1.25
-      showExamineText: false
-      rechargeSound:
-        path: /Audio/Magic/forcewall.ogg
-        params:
-          volume: -500
-    - type: BasicEntityAmmoProvider
-      proto: BulletLightRifleMosin
-      capacity: 200
-      count: 200
-    - type: Gun
-      fireRate: 9
-      minAngle: 2
-      durability: 12000
-      maxAngle: 13
-      useKey: false
-      angleIncrease: 0.17
-      angleDecay: 1
-      selectedMode: FullAuto
-      availableModes:
-        - FullAuto
+
+
+- type: entity
+  parent: BaseSimpleMob
+  suffix: Raider AI
+  name: BMP-2
+  id: BMP2PKTAI
+  components:
+    - type: NpcFactionMember
+      factions:
+        - Syndicate
+    - type: Hands
+      hands:
+        body_part_slot_right_hand:
+          location: Right
+        body_part_slot_left_hand:
+          location: Left
+      sortedHands:
+      - body_part_slot_right_hand
+      - body_part_slot_left_hand
+    - type: CombatMode
+    - type: MechRaiders
+    - type: Sprite
+      drawdepth: Mobs
+      noRot: false
+      scale: 1.7, 1.8
+      sprite: Objects/Specific/Mech/vehicles.rsi
+      layers:
+      - map: [ "enum.MechVisualLayers.Base" ]
+        state: bmp2
+    - type: Loadout
+      prototypes:
+        - RaiderBMP2PKT
+    - type: HTN
+      rootTask:
+        task: AdvancedBMP2PKTHostileCompound
+      blackboard:
+        VisionRadius: !type:Single
+          125
+        AggroVisionRadius: !type:Single
+          125
+        MinimumIdleTime: !type:Single
+          15
+        MaximumIdleTime: !type:Single
+          30
+        FollowRange: !type:Single
+          15
+        HealTime: !type:Single
+          7
+        RangedRange: !type:Single
+          80
+        ForcedAttackRange: !type:Single
+          90
+    - type: FootstepModifier
+      footstepSoundCollection:
+        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+    - type: CanMoveInAir
+    - type: Damageable
+      damageContainer: Inorganic
+      damageModifierSet: MetallicBradley
+    - type: MobState
+    - type: MobThresholds
+      thresholds:
+        0: Alive
+        15000: Critical
+        150000: Dead
+    - type: MovementAlwaysTouching
+    - type: MovementSpeedModifier
+      baseWalkSpeed: 2
+      baseSprintSpeed: 7
+      baseAcceleration: 0.45
+      baseFriction: 1
+      frictionNoInput: 1
+    - type: Repairable
+      fuelCost: 15
+      doAfterDelay: 20
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeCircle
+            radius: 1
+          density: 2000
+          mask:
+          - MobMask
+          layer:
+          - MobLayer
+    - type: Destructible
+      thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 650
+        behaviors:
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalBreak
+        - !type:ChangeConstructionNodeBehavior
+          node: start
+        - !type:DoActsBehavior
+          acts: ["Destruction"]
 
 - type: entity
   parent:
