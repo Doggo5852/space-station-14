@@ -65,7 +65,7 @@
 - type: entity
   id: CartridgeMissileBGM71F
   suffix: Colony
-  name: BGM-71F
+  name: BGM-71F | TOW-2B
   parent: CartridgeRocket
   description: American made ATGM with the ability to fly over obstacles and strike from above.
   components:
@@ -75,7 +75,7 @@
   - type: Item
     size: Large
     shape:
-    - 0,0,4,1
+    - 0,0,5,1
   - type: CartridgeAmmo
     proto: BulletBGM71F
   - type: Sprite
@@ -172,7 +172,7 @@
 
 - type: entity
   id: CartridgeMissileBGM71D
-  name: BGM-71D
+  name: BGM-71D | TOW-2
   parent: CartridgeMissileBGM71F
   description: American missile designed to destroy tanks from afar.
   components:
@@ -181,19 +181,46 @@
       - CartridgeBGM71D
   - type: CartridgeAmmo
     proto: BulletBGM71D
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,5,1
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
+    state: bgm71red
+
+- type: entity
+  id: CartridgeMissileBGM71E
+  name: BGM-71E | TOW-2A
+  parent: CartridgeMissileBGM71F
+  description: American missile designed to destroy tanks from afar.
+  components:
+  - type: Tag
+    tags:
+      - CartridgeBGM71E
+  - type: CartridgeAmmo
+    proto: BulletBGM71E
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,5,1
   - type: Sprite
     sprite: Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
     state: bgm71red
 
 - type: entity
   id: CartridgeMissileBGM71A
-  name: BGM-71A
+  name: BGM-71A | TOW
   parent: CartridgeMissileBGM71F
   description: American missile designed to destroy tanks from afar. This one lacks the IRCCM probe making it susceptible to IRCM.
   components:
   - type: Tag
     tags:
       - CartridgeBGM71A
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,4,1
   - type: CartridgeAmmo
     proto: BulletBGM71A
   - type: Sprite

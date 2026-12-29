@@ -8,10 +8,10 @@
   - type: Projectile
     damage:
       types:
-        Piercing: 25
+        Piercing: 33
         Structural: 3
     penetrationThreshold: 1200
-    ignoreResistances: true
+    #ignoreResistances: true
     critChance: 90
     critDamageMultiplier: 1.15
     critMinTime: 9.75
@@ -49,7 +49,7 @@
     damage:
       types:
         Piercing: 100
-        Structural: 5
+        Structural: 2
     penetrationThreshold: 1900
   - type: StaminaDamageOnCollide
     damage: 75
@@ -65,7 +65,7 @@
     damage:
       types:
         Piercing: 55
-        Structural: 1.4
+        Structural: 0.3
     penetrationThreshold: 1600
   - type: StaminaDamageOnCollide
     damage: 15
@@ -165,7 +165,7 @@
     damage:
       types:
         Piercing: 125   
-        Structural: 40
+        Structural: 1
     penetrationThreshold: 2100
   - type: StaminaDamageOnCollide
     damage: 75
@@ -333,6 +333,75 @@
     penetrationThreshold: 7000
   - type: StaminaDamageOnCollide
     damage: 150
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseBullet
+  id: 152mmShellPB35Bullet
+  name: shell (152mm PB35)
+  description: welp, we tried
+  components:
+  - type: ExplodeOnTrigger
+  - type: TriggerOnCollide
+    fixtureID: projectile
+    maxTriggers: 2
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 50
+    intensitySlope: 3
+    totalIntensity: 300 # 30 damage per tile
+    maxTileBreak: 0
+    deleteAfterExplosion: false
+    repeatable: true
+  - type: Sprite
+    noRot: false
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+    - state: heatfsshellbullet
+      shader: unshaded
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 650
+        Structural: 1200
+    penetrationThreshold: 3000
+  - type: StaminaDamageOnCollide
+    damage: 150
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseBullet
+  id: 152mmShellOF530Bullet
+  name: shell (152mm OF530)
+  description: welp, we tried
+  components:
+  - type: ExplodeOnTrigger
+  - type: TriggerOnCollide
+    fixtureID: projectile
+    maxTriggers: 1
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 10
+    intensitySlope: 3
+    totalIntensity: 2200 # 30 damage per tile
+    maxTileBreak: 0
+    deleteAfterExplosion: false
+    repeatable: true
+  - type: Sprite
+    noRot: false
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+    - state: heatfsshellbullet
+      shader: unshaded
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 90
+        Structural: 1200
+    penetrationThreshold: 125
+  - type: StaminaDamageOnCollide
+    damage: 150
+
 
 - type: entity
   categories: [ HideSpawnMenu ]

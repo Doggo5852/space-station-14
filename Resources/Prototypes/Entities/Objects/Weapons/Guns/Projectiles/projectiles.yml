@@ -899,8 +899,8 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: ChasingWalk
-    minSpeed: 16
-    maxSpeed: 16
+    minSpeed: 13
+    maxSpeed: 13
     riseTime: 1.25
     irccm: true
     irccmPower: 2
@@ -917,6 +917,65 @@
     damage:
       types:
         Blunt: 600
+  - type: WarpPoint
+    follow: true
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+      - state: bgm71
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 3
+    intensitySlope: 2.5
+    totalIntensity: 150
+    maxTileBreak: 1
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.1,0.1,0.1"
+        hard: true
+        mask:
+        - Impassable
+        - BulletImpassable
+        - Opaque
+        layer:
+        - BulletImpassable
+  - type: GuidedMissile
+  - type: TimedDespawn
+    lifetime: 45
+  - type: PointLight
+    radius: 1.2
+    color: red
+    energy: 60
+    offset: 0,0.4
+
+- type: entity
+  id: BulletBGM71EBase
+  name: BGM-71E
+  parent: BulletRocketBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ChasingWalk
+    minSpeed: 15.5
+    maxSpeed: 15.5
+    riseTime: 1.25
+    irccm: true
+    irccmPower: 2
+    turnRate: 0.8
+    canLoft: false
+    diveDistance: 10
+    smokeTrail: true
+    impulseInterval: 0.1
+    chasingComponent:
+    - type: MechRaiders
+    rotateWithImpulse: true
+    maxChaseRadius: 120
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 850
   - type: WarpPoint
     follow: true
   - type: Sprite
@@ -1180,6 +1239,14 @@
   - type: AircraftBLUFOR
 
 - type: entity
+  id: BulletBGM71E
+  name: BGM-71E
+  parent: BulletBGM71EBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: AircraftBLUFOR
+
+- type: entity
   id: BulletBGM71A
   name: BGM-71A
   parent: BulletBGM71ABase
@@ -1254,6 +1321,16 @@
   - type: AircraftOPFOR
 
 - type: entity
+  id: BulletBGM71ERaider
+  parent: BulletBGM71EBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ChasingWalk
+    chasingComponent:
+    - type: MechColony
+  - type: AircraftOPFOR
+
+- type: entity
   id: BulletBGM71ARaider
   parent: BulletBGM71ABase
   categories: [ HideSpawnMenu ]
@@ -1272,8 +1349,8 @@
   - type: ChasingWalk
     canLoft: false
     turnRate: 1.3
-    minSpeed: 14.5
-    maxSpeed: 14.5
+    minSpeed: 18
+    maxSpeed: 18
   - type: WarpPoint
     follow: true
   - type: AircraftBLUFOR

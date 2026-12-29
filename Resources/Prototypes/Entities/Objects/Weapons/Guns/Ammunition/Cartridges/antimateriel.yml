@@ -318,6 +318,60 @@
 
 - type: entity
   parent: [ BaseCartridge, BaseMajorContraband ]
+  id: Cartridge152mmPB35
+  name: shell (PB-35 152mm)
+  description: Used on the M-10T cannon.
+  components:
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,10,3
+  - type: Tag
+    tags:
+    - Cartridge
+    - Cartridge152mmShell
+  - type: CartridgeAmmo
+    proto: 152mmShellPB35Bullet
+    deleteOnSpawn: true
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Casings/large_casing.rsi
+    layers:
+    - state: baseheatfs
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: SpentAmmoVisuals
+  - type: StaticPrice
+    price: 20
+
+- type: entity
+  parent: [ BaseCartridge, BaseMajorContraband ]
+  id: Cartridge152mmOF530
+  name: shell (OF-530 152mm)
+  description: Used on the M-10T cannon.
+  components:
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,10,3
+  - type: Tag
+    tags:
+    - Cartridge
+    - Cartridge152mmShell
+  - type: CartridgeAmmo
+    proto: 152mmShellOF530Bullet
+    deleteOnSpawn: true
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Casings/large_casing.rsi
+    layers:
+    - state: baseheatfs
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: SpentAmmoVisuals
+  - type: StaticPrice
+    price: 20
+
+- type: entity
+  parent: [ BaseCartridge, BaseMajorContraband ]
   id: Cartridge120mmAP
   name: shell (M829 APFSDS 120mm)
   description: Used on the M256 cannon. A powerful AP shell designed to penetrate tanks.
